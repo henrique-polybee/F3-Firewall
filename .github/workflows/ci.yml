@@ -1,0 +1,43 @@
+name: F3-Firewall CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.14"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Strict Static AST Audit
+        run: >-
+          python -W error -c "import sys; sys.path.insert(0, 'scripts');
+          from reproduce_all import run_static_ast_audit;
+          r = run_static_ast_audit();
+          print(f'AST AUDIT SUMMARY: files={r.files_checked} | functions_typed={r.functions_checked} | dataclasses_frozen_slots={r.dataclasses_checked} | regex_imports={r.regex_imports_found} | external_deps={r.external_deps_found} | passed={r.passed}');
+          [print(f'  [AST VIOLATION] {v}') for v in r.violations];
+          raise SystemExit(0 if r.passed else 1)"
+
+      - name: Run Full Unit & Integration Test Suite (33 tests)
+        run: python -W error -m unittest discover -s tests -v
+
+      - name: Run Fast Validation Benchmark
+        run: python -W error scripts/run_poc_benchmark.py

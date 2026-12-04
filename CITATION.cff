@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use F3-Firewall or its experimental benchmark artifacts in academic research or industrial systems, please cite it using the metadata below."
+title: "F3-Firewall: Deterministic Fail-Closed Protocol Security Middleware for MCP and A2A Agentic Systems (Polybee H5 Research)"
+version: "1.0.0"
+date-released: "2027-01-15"
+type: software
+license: MIT
+authors:
+  - name: "Henrique"
+    affiliation: "Polybee AI Research"
+  - name: "Polybee AI Research (Track H5)"
+    affiliation: "Polybee"
+abstract: >
+  F3-Firewall v1.0.0 is a 100% Python standard-library, zero-regex, fail-closed
+  wire-to-wire security middleware for Model Context Protocol (MCP) and
+  Agent2Agent (A2A) JSON-RPC 2.0 traffic. It combines HMAC-SHA256 context
+  isolation, monotonic provenance taint tracking, budgeted ValuePinnedGrants,
+  single-use Human-in-the-Loop (HITL) tokens, live OS stdio multi-process
+  dynamic schema handshake against Rug-Pull/Tool Poisoning, optional
+  deterministic H2 domain verification oracles, SHA-256 tamper-evident audit
+  chaining, and automated Brazilian regulatory dossier compilation
+  (LGPD Art. 20, ANPD Res. 30/2025, CNJ Res. 615/2025).
+keywords:
+  - ai-security
+  - model-context-protocol
+  - mcp
+  - agent2agent
+  - a2a
+  - json-rpc
+  - prompt-injection
+  - taint-tracking
+  - deterministic-firewall
+  - lgpd
+  - anpd
+  - cnj
+  - polybee-h5
+repository-code: "https://github.com/henrique-polybee/F3-Firewall"
+url: "https://github.com/henrique-polybee/F3-Firewall"
+identifiers:
+  - type: other
+    value: "Polybee-H5-F3-Firewall-v1.0.0-Q1-2027"
+    description: "Polybee AI Research Track H5 scientific release identifier (Q1 2027)"

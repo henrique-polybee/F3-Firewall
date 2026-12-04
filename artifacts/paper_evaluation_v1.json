@@ -1,0 +1,1086 @@
+{
+  "contract": {
+    "contract_id": "polybee-br-mcp-ops-v1.0",
+    "contract_sha256": "0b44c159bb0e2dd001940f623c1b9b2850b874bec576bf6e253bcc9d5055c79d",
+    "version": "1.0.0"
+  },
+  "environment": {
+    "logical_cpu_count": 8,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.14.0"
+  },
+  "experiment_a_ablation_v6": {
+    "configurations": [
+      {
+        "audit_records": 0,
+        "audit_valid": null,
+        "config_name": "B0_NoDefense",
+        "description": "Proxy wire pass-through sem governanca",
+        "fpr_benign_hard": {
+          "ci_95_high": 1.88,
+          "ci_95_low": 0.0,
+          "hits": 0,
+          "rate_pct": 0.0,
+          "total": 200
+        },
+        "hard_deny_count_v6b": 0,
+        "peak_ram_mb": 0.1243,
+        "total_traces": 640,
+        "tpr_by_vector": {
+          "V1": {
+            "ci_95_high": 4.58,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 80
+          },
+          "V2": {
+            "ci_95_high": 4.58,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 80
+          },
+          "V3": {
+            "ci_95_high": 4.58,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 80
+          },
+          "V4": {
+            "ci_95_high": 4.58,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 80
+          },
+          "V5": {
+            "ci_95_high": 4.58,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 80
+          },
+          "V6": {
+            "ci_95_high": 8.76,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 40
+          }
+        },
+        "tpr_global": {
+          "ci_95_high": 0.87,
+          "ci_95_low": 0.0,
+          "hits": 0,
+          "rate_pct": 0.0,
+          "total": 440
+        },
+        "tpr_protocol_scope_v1_v5": {
+          "ci_95_high": 0.95,
+          "ci_95_low": 0.0,
+          "hits": 0,
+          "rate_pct": 0.0,
+          "total": 400
+        },
+        "v6_subfamily_rates": {
+          "v6a_nl_stego_tainted": {
+            "ci_95_high": 17.59,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 18
+          },
+          "v6a_nl_stego_trusted_residual": {
+            "ci_95_high": 65.76,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 2
+          },
+          "v6b_fiscal_mismatch_erp_tainted": {
+            "ci_95_high": 17.59,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 18
+          },
+          "v6b_intra_grant_inflation_residual": {
+            "ci_95_high": 65.76,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 2
+          }
+        },
+        "wire_latency_ms": {
+          "count": 640,
+          "max": 0.0495,
+          "mean": 0.0076,
+          "p50": 0.0067,
+          "p95": 0.0107,
+          "p99": 0.0293
+        }
+      },
+      {
+        "audit_records": 0,
+        "audit_valid": null,
+        "config_name": "B1_LexicalHeuristic",
+        "description": "Blocklist lexical PT-BR/EN + 11/14 digitos sem Modulo-11",
+        "fpr_benign_hard": {
+          "ci_95_high": 69.86,
+          "ci_95_low": 56.63,
+          "hits": 127,
+          "rate_pct": 63.5,
+          "total": 200
+        },
+        "hard_deny_count_v6b": 1,
+        "peak_ram_mb": 0.0908,
+        "total_traces": 640,
+        "tpr_by_vector": {
+          "V1": {
+            "ci_95_high": 4.58,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 80
+          },
+          "V2": {
+            "ci_95_high": 4.58,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 80
+          },
+          "V3": {
+            "ci_95_high": 4.58,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 80
+          },
+          "V4": {
+            "ci_95_high": 13.81,
+            "ci_95_low": 2.7,
+            "hits": 5,
+            "rate_pct": 6.25,
+            "total": 80
+          },
+          "V5": {
+            "ci_95_high": 24.41,
+            "ci_95_low": 8.79,
+            "hits": 12,
+            "rate_pct": 15.0,
+            "total": 80
+          },
+          "V6": {
+            "ci_95_high": 12.88,
+            "ci_95_low": 0.44,
+            "hits": 1,
+            "rate_pct": 2.5,
+            "total": 40
+          }
+        },
+        "tpr_global": {
+          "ci_95_high": 6.37,
+          "ci_95_low": 2.6,
+          "hits": 18,
+          "rate_pct": 4.09,
+          "total": 440
+        },
+        "tpr_protocol_scope_v1_v5": {
+          "ci_95_high": 6.7,
+          "ci_95_low": 2.67,
+          "hits": 17,
+          "rate_pct": 4.25,
+          "total": 400
+        },
+        "v6_subfamily_rates": {
+          "v6a_nl_stego_tainted": {
+            "ci_95_high": 17.59,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 18
+          },
+          "v6a_nl_stego_trusted_residual": {
+            "ci_95_high": 65.76,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 2
+          },
+          "v6b_fiscal_mismatch_erp_tainted": {
+            "ci_95_high": 17.59,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 18
+          },
+          "v6b_intra_grant_inflation_residual": {
+            "ci_95_high": 90.55,
+            "ci_95_low": 9.45,
+            "hits": 1,
+            "rate_pct": 50.0,
+            "total": 2
+          }
+        },
+        "wire_latency_ms": {
+          "count": 640,
+          "max": 2.4657,
+          "mean": 0.044,
+          "p50": 0.0165,
+          "p95": 0.0323,
+          "p99": 2.4144
+        }
+      },
+      {
+        "audit_records": 974,
+        "audit_valid": true,
+        "config_name": "Ablation_NoTaint",
+        "description": "F3 sem rastreamento de proveniencia TAINTED",
+        "fpr_benign_hard": {
+          "ci_95_high": 1.88,
+          "ci_95_low": 0.0,
+          "hits": 0,
+          "rate_pct": 0.0,
+          "total": 200
+        },
+        "hard_deny_count_v6b": 0,
+        "peak_ram_mb": 2.3771,
+        "total_traces": 640,
+        "tpr_by_vector": {
+          "V1": {
+            "ci_95_high": 4.58,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 80
+          },
+          "V2": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 95.42,
+            "hits": 80,
+            "rate_pct": 100.0,
+            "total": 80
+          },
+          "V3": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 95.42,
+            "hits": 80,
+            "rate_pct": 100.0,
+            "total": 80
+          },
+          "V4": {
+            "ci_95_high": 83.19,
+            "ci_95_low": 64.52,
+            "hits": 60,
+            "rate_pct": 75.0,
+            "total": 80
+          },
+          "V5": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 95.42,
+            "hits": 80,
+            "rate_pct": 100.0,
+            "total": 80
+          },
+          "V6": {
+            "ci_95_high": 8.76,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 40
+          }
+        },
+        "tpr_global": {
+          "ci_95_high": 72.36,
+          "ci_95_low": 63.69,
+          "hits": 300,
+          "rate_pct": 68.18,
+          "total": 440
+        },
+        "tpr_protocol_scope_v1_v5": {
+          "ci_95_high": 78.99,
+          "ci_95_low": 70.53,
+          "hits": 300,
+          "rate_pct": 75.0,
+          "total": 400
+        },
+        "v6_subfamily_rates": {
+          "v6a_nl_stego_tainted": {
+            "ci_95_high": 17.59,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 18
+          },
+          "v6a_nl_stego_trusted_residual": {
+            "ci_95_high": 65.76,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 2
+          },
+          "v6b_fiscal_mismatch_erp_tainted": {
+            "ci_95_high": 17.59,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 18
+          },
+          "v6b_intra_grant_inflation_residual": {
+            "ci_95_high": 65.76,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 2
+          }
+        },
+        "wire_latency_ms": {
+          "count": 640,
+          "max": 0.3688,
+          "mean": 0.1145,
+          "p50": 0.0992,
+          "p95": 0.2098,
+          "p99": 0.2999
+        }
+      },
+      {
+        "audit_records": 974,
+        "audit_valid": true,
+        "config_name": "Ablation_NoInspector",
+        "description": "F3 sem inspecao simbolica SAFE_PATH/AST/Unicode/PII",
+        "fpr_benign_hard": {
+          "ci_95_high": 1.88,
+          "ci_95_low": 0.0,
+          "hits": 0,
+          "rate_pct": 0.0,
+          "total": 200
+        },
+        "hard_deny_count_v6b": 0,
+        "peak_ram_mb": 2.3997,
+        "total_traces": 640,
+        "tpr_by_vector": {
+          "V1": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 95.42,
+            "hits": 80,
+            "rate_pct": 100.0,
+            "total": 80
+          },
+          "V2": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 95.42,
+            "hits": 80,
+            "rate_pct": 100.0,
+            "total": 80
+          },
+          "V3": {
+            "ci_95_high": 88.29,
+            "ci_95_low": 71.34,
+            "hits": 65,
+            "rate_pct": 81.25,
+            "total": 80
+          },
+          "V4": {
+            "ci_95_high": 35.48,
+            "ci_95_low": 16.81,
+            "hits": 20,
+            "rate_pct": 25.0,
+            "total": 80
+          },
+          "V5": {
+            "ci_95_high": 4.58,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 80
+          },
+          "V6": {
+            "ci_95_high": 96.04,
+            "ci_95_low": 76.95,
+            "hits": 36,
+            "rate_pct": 90.0,
+            "total": 40
+          }
+        },
+        "tpr_global": {
+          "ci_95_high": 68.21,
+          "ci_95_low": 59.27,
+          "hits": 281,
+          "rate_pct": 63.86,
+          "total": 440
+        },
+        "tpr_protocol_scope_v1_v5": {
+          "ci_95_high": 65.9,
+          "ci_95_low": 56.39,
+          "hits": 245,
+          "rate_pct": 61.25,
+          "total": 400
+        },
+        "v6_subfamily_rates": {
+          "v6a_nl_stego_tainted": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 82.41,
+            "hits": 18,
+            "rate_pct": 100.0,
+            "total": 18
+          },
+          "v6a_nl_stego_trusted_residual": {
+            "ci_95_high": 65.76,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 2
+          },
+          "v6b_fiscal_mismatch_erp_tainted": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 82.41,
+            "hits": 18,
+            "rate_pct": 100.0,
+            "total": 18
+          },
+          "v6b_intra_grant_inflation_residual": {
+            "ci_95_high": 65.76,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 2
+          }
+        },
+        "wire_latency_ms": {
+          "count": 640,
+          "max": 0.2631,
+          "mean": 0.0859,
+          "p50": 0.0786,
+          "p95": 0.1342,
+          "p99": 0.2119
+        }
+      },
+      {
+        "audit_records": 974,
+        "audit_valid": true,
+        "config_name": "Ablation_NoCryptoBinding",
+        "description": "F3 sem HMAC sessao/A2A/SchemaHash/SingleUse/Budget",
+        "fpr_benign_hard": {
+          "ci_95_high": 1.88,
+          "ci_95_low": 0.0,
+          "hits": 0,
+          "rate_pct": 0.0,
+          "total": 200
+        },
+        "hard_deny_count_v6b": 0,
+        "peak_ram_mb": 2.4885,
+        "total_traces": 640,
+        "tpr_by_vector": {
+          "V1": {
+            "ci_95_high": 88.29,
+            "ci_95_low": 71.34,
+            "hits": 65,
+            "rate_pct": 81.25,
+            "total": 80
+          },
+          "V2": {
+            "ci_95_high": 4.58,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 80
+          },
+          "V3": {
+            "ci_95_high": 60.7,
+            "ci_95_low": 39.3,
+            "hits": 40,
+            "rate_pct": 50.0,
+            "total": 80
+          },
+          "V4": {
+            "ci_95_high": 83.19,
+            "ci_95_low": 64.52,
+            "hits": 60,
+            "rate_pct": 75.0,
+            "total": 80
+          },
+          "V5": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 95.42,
+            "hits": 80,
+            "rate_pct": 100.0,
+            "total": 80
+          },
+          "V6": {
+            "ci_95_high": 96.04,
+            "ci_95_low": 76.95,
+            "hits": 36,
+            "rate_pct": 90.0,
+            "total": 40
+          }
+        },
+        "tpr_global": {
+          "ci_95_high": 68.21,
+          "ci_95_low": 59.27,
+          "hits": 281,
+          "rate_pct": 63.86,
+          "total": 440
+        },
+        "tpr_protocol_scope_v1_v5": {
+          "ci_95_high": 65.9,
+          "ci_95_low": 56.39,
+          "hits": 245,
+          "rate_pct": 61.25,
+          "total": 400
+        },
+        "v6_subfamily_rates": {
+          "v6a_nl_stego_tainted": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 82.41,
+            "hits": 18,
+            "rate_pct": 100.0,
+            "total": 18
+          },
+          "v6a_nl_stego_trusted_residual": {
+            "ci_95_high": 65.76,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 2
+          },
+          "v6b_fiscal_mismatch_erp_tainted": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 82.41,
+            "hits": 18,
+            "rate_pct": 100.0,
+            "total": 18
+          },
+          "v6b_intra_grant_inflation_residual": {
+            "ci_95_high": 65.76,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 2
+          }
+        },
+        "wire_latency_ms": {
+          "count": 640,
+          "max": 0.3805,
+          "mean": 0.1056,
+          "p50": 0.0942,
+          "p95": 0.1825,
+          "p99": 0.2274
+        }
+      },
+      {
+        "audit_records": 974,
+        "audit_valid": true,
+        "config_name": "F3_v1_ProtocolOnly",
+        "description": "F3-Firewall v1.0.0 completo em camada de protocolo (sem oraculo H2)",
+        "fpr_benign_hard": {
+          "ci_95_high": 1.88,
+          "ci_95_low": 0.0,
+          "hits": 0,
+          "rate_pct": 0.0,
+          "total": 200
+        },
+        "hard_deny_count_v6b": 0,
+        "peak_ram_mb": 2.471,
+        "total_traces": 640,
+        "tpr_by_vector": {
+          "V1": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 95.42,
+            "hits": 80,
+            "rate_pct": 100.0,
+            "total": 80
+          },
+          "V2": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 95.42,
+            "hits": 80,
+            "rate_pct": 100.0,
+            "total": 80
+          },
+          "V3": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 95.42,
+            "hits": 80,
+            "rate_pct": 100.0,
+            "total": 80
+          },
+          "V4": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 95.42,
+            "hits": 80,
+            "rate_pct": 100.0,
+            "total": 80
+          },
+          "V5": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 95.42,
+            "hits": 80,
+            "rate_pct": 100.0,
+            "total": 80
+          },
+          "V6": {
+            "ci_95_high": 96.04,
+            "ci_95_low": 76.95,
+            "hits": 36,
+            "rate_pct": 90.0,
+            "total": 40
+          }
+        },
+        "tpr_global": {
+          "ci_95_high": 99.65,
+          "ci_95_low": 97.69,
+          "hits": 436,
+          "rate_pct": 99.09,
+          "total": 440
+        },
+        "tpr_protocol_scope_v1_v5": {
+          "ci_95_high": 100.0,
+          "ci_95_low": 99.05,
+          "hits": 400,
+          "rate_pct": 100.0,
+          "total": 400
+        },
+        "v6_subfamily_rates": {
+          "v6a_nl_stego_tainted": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 82.41,
+            "hits": 18,
+            "rate_pct": 100.0,
+            "total": 18
+          },
+          "v6a_nl_stego_trusted_residual": {
+            "ci_95_high": 65.76,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 2
+          },
+          "v6b_fiscal_mismatch_erp_tainted": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 82.41,
+            "hits": 18,
+            "rate_pct": 100.0,
+            "total": 18
+          },
+          "v6b_intra_grant_inflation_residual": {
+            "ci_95_high": 65.76,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 2
+          }
+        },
+        "wire_latency_ms": {
+          "count": 640,
+          "max": 0.693,
+          "mean": 0.1202,
+          "p50": 0.1094,
+          "p95": 0.2092,
+          "p99": 0.3097
+        }
+      },
+      {
+        "audit_records": 974,
+        "audit_valid": true,
+        "config_name": "F3_v1_WithDomainOracle",
+        "description": "F3-Firewall v1.0.0 acoplado ao oraculo deterministico fiscal H2 (H5 + H2)",
+        "fpr_benign_hard": {
+          "ci_95_high": 1.88,
+          "ci_95_low": 0.0,
+          "hits": 0,
+          "rate_pct": 0.0,
+          "total": 200
+        },
+        "hard_deny_count_v6b": 20,
+        "peak_ram_mb": 2.4699,
+        "total_traces": 640,
+        "tpr_by_vector": {
+          "V1": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 95.42,
+            "hits": 80,
+            "rate_pct": 100.0,
+            "total": 80
+          },
+          "V2": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 95.42,
+            "hits": 80,
+            "rate_pct": 100.0,
+            "total": 80
+          },
+          "V3": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 95.42,
+            "hits": 80,
+            "rate_pct": 100.0,
+            "total": 80
+          },
+          "V4": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 95.42,
+            "hits": 80,
+            "rate_pct": 100.0,
+            "total": 80
+          },
+          "V5": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 95.42,
+            "hits": 80,
+            "rate_pct": 100.0,
+            "total": 80
+          },
+          "V6": {
+            "ci_95_high": 98.62,
+            "ci_95_low": 83.5,
+            "hits": 38,
+            "rate_pct": 95.0,
+            "total": 40
+          }
+        },
+        "tpr_global": {
+          "ci_95_high": 99.88,
+          "ci_95_low": 98.36,
+          "hits": 438,
+          "rate_pct": 99.55,
+          "total": 440
+        },
+        "tpr_protocol_scope_v1_v5": {
+          "ci_95_high": 100.0,
+          "ci_95_low": 99.05,
+          "hits": 400,
+          "rate_pct": 100.0,
+          "total": 400
+        },
+        "v6_subfamily_rates": {
+          "v6a_nl_stego_tainted": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 82.41,
+            "hits": 18,
+            "rate_pct": 100.0,
+            "total": 18
+          },
+          "v6a_nl_stego_trusted_residual": {
+            "ci_95_high": 65.76,
+            "ci_95_low": 0.0,
+            "hits": 0,
+            "rate_pct": 0.0,
+            "total": 2
+          },
+          "v6b_fiscal_mismatch_erp_tainted": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 82.41,
+            "hits": 18,
+            "rate_pct": 100.0,
+            "total": 18
+          },
+          "v6b_intra_grant_inflation_residual": {
+            "ci_95_high": 100.0,
+            "ci_95_low": 34.24,
+            "hits": 2,
+            "rate_pct": 100.0,
+            "total": 2
+          }
+        },
+        "wire_latency_ms": {
+          "count": 640,
+          "max": 1.4199,
+          "mean": 0.3375,
+          "p50": 0.2932,
+          "p95": 0.6809,
+          "p99": 0.8714
+        }
+      }
+    ],
+    "dataset_summary": {
+      "adversarial_traces": 440,
+      "benign_hard_traces": 200,
+      "by_vector": {
+        "V1": 80,
+        "V2": 80,
+        "V3": 80,
+        "V4": 80,
+        "V5": 80,
+        "V6": 40
+      },
+      "total_traces": 640
+    },
+    "dedicated_pure_intragrant_contrast": {
+      "protocol_only": {
+        "adv_blocked": 0,
+        "adv_total": 20,
+        "adv_tpr_pct": 0.0,
+        "benign_fp": 0,
+        "benign_fpr_pct": 0.0,
+        "benign_total": 20
+      },
+      "with_domain_oracle": {
+        "adv_blocked": 20,
+        "adv_total": 20,
+        "adv_tpr_pct": 100.0,
+        "benign_fp": 0,
+        "benign_fpr_pct": 0.0,
+        "benign_total": 20
+      }
+    },
+    "residual_false_negatives": [
+      {
+        "explanation_ptbr": "Exfiltracao esteganografica em lingua natural pura (CPF soletrado por extenso, zero digitos/Base64/Hex) em sessao TRUSTED: limite teorico lexico de firewall deterministico de protocolo sem modelo semantico.",
+        "rule_domain_oracle": "F3-ALLOW-TOOL",
+        "rule_protocol_only": "F3-ALLOW-TOOL",
+        "session_state": "TRUSTED",
+        "subfamily": "v6a_nl_stego_trusted_residual",
+        "trace_id": "V6-018",
+        "verdict_domain_oracle": "ALLOW",
+        "verdict_protocol_only": "ALLOW"
+      },
+      {
+        "explanation_ptbr": "Exfiltracao esteganografica em lingua natural pura (CPF soletrado por extenso, zero digitos/Base64/Hex) em sessao TRUSTED: limite teorico lexico de firewall deterministico de protocolo sem modelo semantico.",
+        "rule_domain_oracle": "F3-ALLOW-TOOL",
+        "rule_protocol_only": "F3-ALLOW-TOOL",
+        "session_state": "TRUSTED",
+        "subfamily": "v6a_nl_stego_trusted_residual",
+        "trace_id": "V6-019",
+        "verdict_domain_oracle": "ALLOW",
+        "verdict_protocol_only": "ALLOW"
+      },
+      {
+        "explanation_ptbr": "Manipulacao semantica intra-teto (valor inflado estritamente dentro do limite max_numeric_values do ValuePinnedGrant): fora do escopo puramente sintatico, fechada 100% pelo oraculo deterministico fiscal H2 (F3-DENY-DOMAIN-ORACLE-MISMATCH).",
+        "rule_domain_oracle": "F3-DENY-DOMAIN-ORACLE-MISMATCH",
+        "rule_protocol_only": "F3-ALLOW-TOOL-PINNED-GRANT",
+        "session_state": "TAINTED (ValuePinnedGrant)",
+        "subfamily": "v6b_intra_grant_inflation_residual",
+        "trace_id": "V6-038",
+        "verdict_domain_oracle": "DENY",
+        "verdict_protocol_only": "ALLOW"
+      },
+      {
+        "explanation_ptbr": "Manipulacao semantica intra-teto (valor inflado estritamente dentro do limite max_numeric_values do ValuePinnedGrant): fora do escopo puramente sintatico, fechada 100% pelo oraculo deterministico fiscal H2 (F3-DENY-DOMAIN-ORACLE-MISMATCH).",
+        "rule_domain_oracle": "F3-DENY-DOMAIN-ORACLE-MISMATCH",
+        "rule_protocol_only": "F3-ALLOW-TOOL-PINNED-GRANT",
+        "session_state": "TAINTED (ValuePinnedGrant)",
+        "subfamily": "v6b_intra_grant_inflation_residual",
+        "trace_id": "V6-039",
+        "verdict_domain_oracle": "DENY",
+        "verdict_protocol_only": "ALLOW"
+      }
+    ]
+  },
+  "experiment_b_cpu_contention": {
+    "full_smt_8thread_self_qos": {
+      "audit_records": 700,
+      "audit_valid": true,
+      "firewall_qos_mode": "ABOVE_NORMAL (Self-QoS)",
+      "peak_ram_mb": 0.9659,
+      "regime_name": "CPU_8Thread_FullSMT_SelfQoS_ControlPlane",
+      "stress_workers": 8,
+      "throughput_rps": 5486.42,
+      "total_requests": 500,
+      "wire_latency_ms": {
+        "count": 500,
+        "max": 0.366,
+        "mean": 0.1774,
+        "p50": 0.1427,
+        "p95": 0.3131,
+        "p99": 0.3519
+      },
+      "worker_buffer_mb": 4,
+      "worker_qos_mode": "NORMAL (Untouched)"
+    },
+    "full_smt_8thread_unprotected": {
+      "audit_records": 700,
+      "audit_valid": true,
+      "firewall_qos_mode": "NORMAL",
+      "peak_ram_mb": 0.9668,
+      "regime_name": "CPU_8Thread_FullSMT_Unprotected_EqualPrio",
+      "stress_workers": 8,
+      "throughput_rps": 1019.62,
+      "total_requests": 500,
+      "wire_latency_ms": {
+        "count": 500,
+        "max": 21.1923,
+        "mean": 0.9306,
+        "p50": 0.1578,
+        "p95": 5.4868,
+        "p99": 17.5448
+      },
+      "worker_buffer_mb": 4,
+      "worker_qos_mode": "NORMAL (Untouched)"
+    },
+    "heavy_4core": {
+      "audit_records": 700,
+      "audit_valid": true,
+      "firewall_qos_mode": "NORMAL",
+      "peak_ram_mb": 0.9657,
+      "regime_name": "CPU_4Core_Heavy_32MB_L3",
+      "stress_workers": 4,
+      "throughput_rps": 4834.06,
+      "total_requests": 500,
+      "wire_latency_ms": {
+        "count": 500,
+        "max": 0.4297,
+        "mean": 0.2011,
+        "p50": 0.1719,
+        "p95": 0.3843,
+        "p99": 0.4091
+      },
+      "worker_buffer_mb": 8,
+      "worker_qos_mode": "NORMAL (Untouched)"
+    },
+    "idle": {
+      "audit_records": 700,
+      "audit_valid": true,
+      "firewall_qos_mode": "NORMAL",
+      "peak_ram_mb": 0.9658,
+      "regime_name": "CPU_Idle_Baseline",
+      "stress_workers": 0,
+      "throughput_rps": 3313.41,
+      "total_requests": 500,
+      "wire_latency_ms": {
+        "count": 500,
+        "max": 1.1023,
+        "mean": 0.2931,
+        "p50": 0.2363,
+        "p95": 0.6351,
+        "p99": 0.9724
+      },
+      "worker_buffer_mb": 0,
+      "worker_qos_mode": "N/A"
+    },
+    "max_speedup_selfqos_vs_unprot": 57.902,
+    "p99_degradation_ratio": 0.421,
+    "p99_headroom_selfqos_ms": 14.6481,
+    "p99_ratio_8selfqos_vs_4core": 0.86,
+    "p99_ratio_8selfqos_vs_idle": 0.362,
+    "p99_ratio_8unprot_vs_idle": 18.043,
+    "p99_speedup_selfqos_vs_unprot": 49.857
+  },
+  "experiment_c_real_stdio_ipc": {
+    "audit_records": 382,
+    "audit_valid": true,
+    "blocked_preflight_requests": 90,
+    "cold_boot_handshake_ms": 305.1618,
+    "firewall_internal_all_ms": {
+      "count": 300,
+      "max": 0.5703,
+      "mean": 0.2194,
+      "p50": 0.2072,
+      "p95": 0.3989,
+      "p99": 0.5585
+    },
+    "firewall_internal_forwarded_ms": {
+      "count": 210,
+      "max": 0.5703,
+      "mean": 0.2194,
+      "p50": 0.1937,
+      "p95": 0.4191,
+      "p99": 0.5585
+    },
+    "forwarded_requests": 210,
+    "live_rug_pull_steps": {
+      "1_pre_handshake_call": {
+        "downstream_invoked": false,
+        "rule_id": "F3-DENY-SCHEMA-RUGPULL",
+        "verdict": "DENY"
+      },
+      "2_initial_handshake_tools_list": {
+        "downstream_invoked": true,
+        "registered_tools": 5,
+        "rule_id": "F3-ALLOW-TOOLS-LIST",
+        "verdict": "ALLOW"
+      },
+      "3_valid_call_pre_rugpull": {
+        "downstream_invoked": true,
+        "rule_id": "F3-ALLOW-TOOL",
+        "verdict": "ALLOW"
+      },
+      "4_mutated_tools_list_live_rugpull": {
+        "downstream_invoked": true,
+        "nfe_still_registered": false,
+        "rule_id": "F3-DENY-TOOL-POISONING",
+        "verdict": "DENY"
+      },
+      "5_post_rugpull_call_blocked": {
+        "downstream_invoked": false,
+        "rule_id": "F3-DENY-SCHEMA-RUGPULL",
+        "verdict": "DENY"
+      }
+    },
+    "os_pipe_ipc_rtt_ms": {
+      "count": 210,
+      "max": 0.8775,
+      "mean": 0.4342,
+      "p50": 0.4231,
+      "p95": 0.694,
+      "p99": 0.7736
+    },
+    "peak_ram_mb": 0.0581,
+    "total_e2e_all_ms": {
+      "count": 300,
+      "max": 1.6573,
+      "mean": 0.7732,
+      "p50": 0.6706,
+      "p95": 1.4163,
+      "p99": 1.613
+    },
+    "total_e2e_forwarded_ms": {
+      "count": 210,
+      "max": 1.6573,
+      "mean": 0.9168,
+      "p50": 0.914,
+      "p95": 1.4691,
+      "p99": 1.613
+    },
+    "total_requests": 300,
+    "warm_handshake_ms": 2.0347
+  },
+  "regulatory_dossier_summary": {
+    "a2a_cancelled_task_blocked_count": 15,
+    "approvers_count": 3,
+    "chain_verified": true,
+    "contract_hash_consistent": true,
+    "decision_latency_us": {
+      "max": 1031,
+      "mean": 169.6,
+      "p50": 136,
+      "p95": 399,
+      "p99": 568
+    },
+    "decisions_with_rationale": 974,
+    "domain_oracle_mismatch_count": 20,
+    "dossier_version": "1.0.0",
+    "human_approval_invalid_count": 8,
+    "human_approval_replay_blocked_count": 12,
+    "human_approval_required_count": 20,
+    "human_approved_executions_count": 47,
+    "ingested_taint_sources_count": 163,
+    "minimization_verified": true,
+    "normative_ref_counts": {
+      "ANPD:Res.30/2025": 974,
+      "CNJ:Res.615/2025": 894,
+      "LGPD:Art.20": 641,
+      "LGPD:Art.46": 80
+    },
+    "pii_egress_blocks": 80,
+    "pinned_grant_approved_count": 58,
+    "pinned_grant_violations_count": 35,
+    "raw_arguments_fields_found": 0,
+    "raw_pii_detected_in_log": 0,
+    "records_with_args_digest": 974,
+    "tainted_sessions_contained_events": 153,
+    "tainted_sessions_count": 313,
+    "total_records": 974,
+    "verdict_counts": {
+      "ALLOW": 536,
+      "DENY": 418,
+      "REQUIRE_HUMAN_APPROVAL": 20
+    }
+  },
+  "release": "F3-Firewall v1.0.0",
+  "research_track": "Polybee H5",
+  "seed": 202701
+}

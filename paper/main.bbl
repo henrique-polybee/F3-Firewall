@@ -1,0 +1,105 @@
+% =============================================================================
+% AUTO-GENERATED FILE -- DO NOT EDIT MANUALLY.
+% Compiled deterministically from paper/references.bib by scripts/generate_paper_macros.py
+% Ready for arXiv AutoTeX (no bibtex execution required).
+% =============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{a2abreak2026}
+A2ABreak Research Group.
+\newblock {A2ABreak}: Systematic Security Analysis of the {A2A} Protocol.
+\newblock 2026.
+\newblock arXiv:2609.10871 [cs.CR].
+
+\bibitem{anthropic2024mcp}
+Anthropic and Linux Foundation.
+\newblock Model Context Protocol ({MCP}) Specification.
+\newblock \url{https://modelcontextprotocol.io/specification}, 2024.
+\newblock Open JSON-RPC 2.0 protocol for agentic tool and resource integration.
+
+\bibitem{anpd2025res30}
+Autoridade Nacional de Prote\c{c}\~{a}o de Dados (ANPD).
+\newblock Resolu\c{c}\~{a}o {CD/ANPD} n\textordmasculine{} 30/2025: Governan\c{c}a, Transpar\^{e}ncia e Rastreabilidade de Dados em Sistemas de Intelig\^{e}ncia Artificial.
+\newblock Di\'{a}rio Oficial da Uni\~{a}o, Bras\'{i}lia, DF, 2025.
+
+\bibitem{boucher2022trojan}
+Nicholas Boucher and Ross Anderson.
+\newblock Trojan Source: Invisible Vulnerabilities.
+\newblock In \emph{31st USENIX Security Symposium (USENIX Security 22)}, pages 3507--3524. USENIX Association, 2022.
+\newblock CVE-2021-42574 bidirectional Unicode spoofing.
+
+\bibitem{brazil2018lgpd}
+Brasil, Presid\^{e}ncia da Rep\'{u}blica.
+\newblock Lei n\textordmasculine{} 13.709, de 14 de agosto de 2018: Lei Geral de Prote\c{c}\~{a}o de Dados Pessoais ({LGPD}).
+\newblock Di\'{a}rio Oficial da Uni\~{a}o, Bras\'{i}lia, DF, 2018.
+\newblock Articles 20 and 46: right to explanation/review of automated decisions and security controls.
+
+\bibitem{cnj2025res615}
+Conselho Nacional de Justi\c{c}a (CNJ).
+\newblock Resolu\c{c}\~{a}o n\textordmasculine{} 615, de 11 de mar\c{c}o de 2025: Diretrizes para o Desenvolvimento, Utiliza\c{c}\~{a}o e Governan\c{c}a de Solu\c{c}\~{o}es de Intelig\^{e}ncia Artificial no Poder Judici\'{a}rio.
+\newblock Conselho Nacional de Justi\c{c}a, Bras\'{i}lia, DF, 2025.
+
+\bibitem{debenedetti2025camel}
+Edoardo Debenedetti, Ilia Shumailov, Tianqi Fan, Jamie Hayes, Nicholas Carlini, Daniel Fabian, Christoph Kern, Chongyang Shi, Andreas Terzis, and Florian Tram\`{e}r.
+\newblock Defeating Prompt Injections by Design.
+\newblock 2025.
+\newblock arXiv:2503.18813 [cs.CR].
+\newblock CaMeL capability-based data/control-flow isolation architecture.
+
+\bibitem{denning1976lattice}
+Dorothy E. Denning.
+\newblock A Lattice Model of Secure Information Flow.
+\newblock \emph{Communications of the ACM}, 19(5):236--243, 1976.
+
+\bibitem{eu2024aiact}
+European Parliament and Council of the European Union.
+\newblock Regulation ({EU}) 2024/1689 Laying Down Harmonised Rules on Artificial Intelligence ({Artificial Intelligence Act}).
+\newblock Official Journal of the European Union, L 2024/1689, 2024.
+\newblock Article 14: Human oversight requirements for high-risk AI systems.
+
+\bibitem{google2025a2a}
+Google LLC.
+\newblock Agent2Agent ({A2A}) Protocol Specification.
+\newblock \url{https://google.github.io/A2A/}, 2025.
+\newblock Open protocol for inter-agent task delegation and lifecycle management.
+
+\bibitem{greshake2023indirect}
+Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten Holz, and Mario Fritz.
+\newblock Not What You've Signed Up For: Compromising Real-World {LLM}-Integrated Applications with Indirect Prompt Injection.
+\newblock In \emph{Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (AISec)}, pages 79--90. ACM, 2023.
+\newblock arXiv:2302.12173 [cs.CR].
+
+\bibitem{hardy1988confused}
+Norm Hardy.
+\newblock The Confused Deputy (or Why Capabilities Might Have Been Invented).
+\newblock \emph{ACM SIGOPS Operating Systems Review}, 22(4):36--38, 1988.
+
+\bibitem{polybee2026f3agi}
+Henrique.
+\newblock {F3-AGI} v4.0: Frugal Neuro-Symbolic Synthesis, Continuous Learning, and Active Inference on Commodity CPUs.
+\newblock Polybee AI Research, \url{https://doi.org/10.5281/zenodo.23816665}, 2026.
+\newblock arXiv:2611.13325 [cs.AI].
+
+\bibitem{polybee2026f3swarm}
+Henrique.
+\newblock {F3-Swarm} v1.5.2: Deterministic Multi-Agent Orchestration and Verification Architecture.
+\newblock Polybee AI Research, \url{https://doi.org/10.5281/zenodo.24095260}, 2026.
+
+\bibitem{invariant2025mcp}
+Invariant Labs.
+\newblock {MCP} Security Notification: Tool Poisoning Attacks.
+\newblock \url{https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks}, April 2025.
+\newblock Security advisory documenting MCP description poisoning and schema rug-pull attacks.
+
+\bibitem{rfb2024in2229}
+Receita Federal do Brasil (RFB).
+\newblock Instru\c{c}\~{a}o Normativa {RFB} n\textordmasculine{} 2.229, de 15 de outubro de 2024: {CNPJ} Alfanum\'{e}rico.
+\newblock Di\'{a}rio Oficial da Uni\~{a}o, Bras\'{i}lia, DF, 2024.
+\newblock Modifies IN RFB n\textordmasculine{} 2.119/2022 to introduce alphanumeric CNPJ identifiers effective July 2026.
+
+\bibitem{wilson1927probable}
+Edwin B. Wilson.
+\newblock Probable Inference, the Law of Succession, and Statistical Inference.
+\newblock \emph{Journal of the American Statistical Association}, 22(158):209--212, 1927.
+
+\end{thebibliography}

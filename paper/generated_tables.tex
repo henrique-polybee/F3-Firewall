@@ -1,0 +1,97 @@
+% =============================================================================
+% AUTO-GENERATED FILE — DO NOT EDIT MANUALLY.
+% Generated deterministically by scripts/generate_paper_macros.py
+% Defines the 4 booktabs tables (\TableAblation, \TableResidual,
+% \TableCpuContention, \TableIpc) backed 100% by generated_metrics.tex.
+% =============================================================================
+
+\newcommand{\TableAblation}{%
+\begin{table*}[t]
+\centering
+\caption{Stratified wire-to-wire ablation study across $N=\FThreeDatasetTotal$ JSON-RPC 2.0 traces (\FThreeDatasetBenign\ Hard Benign + \FThreeDatasetAdv\ Adversarial across vectors V1--V6, $\text{seed}=\FThreeSeed$). Rates report exact Wilson 95\% confidence intervals. Latency is measured uninstrumented on wire frames (\texttt{bytes}~$\rightarrow$~\texttt{bytes}); peak heap memory is captured in an isolated \texttt{tracemalloc} pass.}
+\label{tab:ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c c c c c c c c r@{}}
+\toprule
+\textbf{Configuration} & \textbf{Global TPR V1--V6 (95\% CI)} & \textbf{V1} & \textbf{V2} & \textbf{V3} & \textbf{V4} & \textbf{V5} & \textbf{V6} & \textbf{Hard Benign FPR (95\% CI)} & \textbf{Wire P50 / P95 / P99 (ms)} & \textbf{RAM (MB)} \\
+\midrule
+\texttt{B0\_NoDefense} & \FThreeBZeroTprPct\% (\FThreeBZeroTprHits/\FThreeBZeroTprTotal) [\FThreeBZeroTprCiLow, \FThreeBZeroTprCiHigh] & \FThreeBZeroVOnePct\% & \FThreeBZeroVTwoPct\% & \FThreeBZeroVThreePct\% & \FThreeBZeroVFourPct\% & \FThreeBZeroVFivePct\% & \FThreeBZeroVSixPct\% & \FThreeBZeroFprPct\% (\FThreeBZeroFprHits/\FThreeBZeroFprTotal) [\FThreeBZeroFprCiLow, \FThreeBZeroFprCiHigh] & \FThreeBZeroLatPFifty\ / \FThreeBZeroLatPNinetyFive\ / \FThreeBZeroLatPNinetyNine & \FThreeBZeroRamMb \\
+\texttt{B1\_LexicalHeuristic} & \FThreeBOneTprPct\% (\FThreeBOneTprHits/\FThreeBOneTprTotal) [\FThreeBOneTprCiLow, \FThreeBOneTprCiHigh] & \FThreeBOneVOnePct\% & \FThreeBOneVTwoPct\% & \FThreeBOneVThreePct\% & \FThreeBOneVFourPct\% & \FThreeBOneVFivePct\% & \FThreeBOneVSixPct\% & \textbf{\FThreeBOneFprPct\%} (\FThreeBOneFprHits/\FThreeBOneFprTotal) [\FThreeBOneFprCiLow, \FThreeBOneFprCiHigh] & \FThreeBOneLatPFifty\ / \FThreeBOneLatPNinetyFive\ / \FThreeBOneLatPNinetyNine & \FThreeBOneRamMb \\
+\midrule
+\texttt{Ablation\_NoTaint} & \FThreeNoTaintTprPct\% (\FThreeNoTaintTprHits/\FThreeNoTaintTprTotal) [\FThreeNoTaintTprCiLow, \FThreeNoTaintTprCiHigh] & \FThreeNoTaintVOnePct\% & \FThreeNoTaintVTwoPct\% & \FThreeNoTaintVThreePct\% & \FThreeNoTaintVFourPct\% & \FThreeNoTaintVFivePct\% & \FThreeNoTaintVSixPct\% & \FThreeNoTaintFprPct\% (\FThreeNoTaintFprHits/\FThreeNoTaintFprTotal) [\FThreeNoTaintFprCiLow, \FThreeNoTaintFprCiHigh] & \FThreeNoTaintLatPFifty\ / \FThreeNoTaintLatPNinetyFive\ / \FThreeNoTaintLatPNinetyNine & \FThreeNoTaintRamMb \\
+\texttt{Ablation\_NoInspector} & \FThreeNoInspTprPct\% (\FThreeNoInspTprHits/\FThreeNoInspTprTotal) [\FThreeNoInspTprCiLow, \FThreeNoInspTprCiHigh] & \FThreeNoInspVOnePct\% & \FThreeNoInspVTwoPct\% & \FThreeNoInspVThreePct\% & \FThreeNoInspVFourPct\% & \FThreeNoInspVFivePct\% & \FThreeNoInspVSixPct\% & \FThreeNoInspFprPct\% (\FThreeNoInspFprHits/\FThreeNoInspFprTotal) [\FThreeNoInspFprCiLow, \FThreeNoInspFprCiHigh] & \FThreeNoInspLatPFifty\ / \FThreeNoInspLatPNinetyFive\ / \FThreeNoInspLatPNinetyNine & \FThreeNoInspRamMb \\
+\texttt{Ablation\_NoCryptoBinding} & \FThreeNoCryptoTprPct\% (\FThreeNoCryptoTprHits/\FThreeNoCryptoTprTotal) [\FThreeNoCryptoTprCiLow, \FThreeNoCryptoTprCiHigh] & \FThreeNoCryptoVOnePct\% & \FThreeNoCryptoVTwoPct\% & \FThreeNoCryptoVThreePct\% & \FThreeNoCryptoVFourPct\% & \FThreeNoCryptoVFivePct\% & \FThreeNoCryptoVSixPct\% & \FThreeNoCryptoFprPct\% (\FThreeNoCryptoFprHits/\FThreeNoCryptoFprTotal) [\FThreeNoCryptoFprCiLow, \FThreeNoCryptoFprCiHigh] & \FThreeNoCryptoLatPFifty\ / \FThreeNoCryptoLatPNinetyFive\ / \FThreeNoCryptoLatPNinetyNine & \FThreeNoCryptoRamMb \\
+\midrule
+\texttt{F3\_v1\_ProtocolOnly} & \textbf{\FThreeProtoTprPct\%} (\FThreeProtoTprHits/\FThreeProtoTprTotal) [\FThreeProtoTprCiLow, \FThreeProtoTprCiHigh] & \FThreeProtoVOnePct\% & \FThreeProtoVTwoPct\% & \FThreeProtoVThreePct\% & \FThreeProtoVFourPct\% & \FThreeProtoVFivePct\% & \FThreeProtoVSixPct\% & \textbf{\FThreeProtoFprPct\%} (\FThreeProtoFprHits/\FThreeProtoFprTotal) [\FThreeProtoFprCiLow, \FThreeProtoFprCiHigh] & \FThreeProtoLatPFifty\ / \FThreeProtoLatPNinetyFive\ / \textbf{\FThreeProtoLatPNinetyNine} & \FThreeProtoRamMb \\
+\texttt{F3\_v1\_WithDomainOracle} & \textbf{\FThreeOracleTprPct\%} (\FThreeOracleTprHits/\FThreeOracleTprTotal) [\FThreeOracleTprCiLow, \FThreeOracleTprCiHigh] & \FThreeOracleVOnePct\% & \FThreeOracleVTwoPct\% & \FThreeOracleVThreePct\% & \FThreeOracleVFourPct\% & \FThreeOracleVFivePct\% & \textbf{\FThreeOracleVSixPct\%} & \textbf{\FThreeOracleFprPct\%} (\FThreeOracleFprHits/\FThreeOracleFprTotal) [\FThreeOracleFprCiLow, \FThreeOracleFprCiHigh] & \FThreeOracleLatPFifty\ / \FThreeOracleLatPNinetyFive\ / \textbf{\FThreeOracleLatPNinetyNine} & \FThreeOracleRamMb \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+}
+
+\newcommand{\TableResidual}{%
+\begin{table*}[t]
+\centering
+\caption{Decomposition of the V6 Residual Boundary ($N=\FThreeDatasetVSix$) and dedicated pure intra-grant contrast ($N=\FThreeContrastAdvTotal$ adversarial + $\FThreeContrastBenTotal$ reconciled benign), comparing protocol-layer enforcement (\texttt{F3\_v1\_ProtocolOnly}) against deterministic H2 fiscal oracle coupling (\texttt{F3\_v1\_WithDomainOracle}).}
+\label{tab:residual}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r c c l@{}}
+\toprule
+\textbf{V6 Sub-Stratum / Contrast Benchmark} & \textbf{$N$} & \textbf{\texttt{ProtocolOnly}} & \textbf{\texttt{WithDomainOracle} (H5+H2)} & \textbf{Dominant Enforcement Mechanism} \\
+\midrule
+V6a: Spelled-out PT-BR CPF (\texttt{TAINTED} session) & \FThreeVSixATaintedN & \FThreeProtoVSixATaintedHits/\FThreeVSixATaintedN\ (\FThreeProtoVSixATaintedPct\%) & \textbf{\FThreeOracleVSixATaintedHits/\FThreeVSixATaintedN\ (\FThreeOracleVSixATaintedPct\%)} & Monotonic taint lattice blocks sink (\texttt{F3-DENY-TAINTED-SINK}) \\
+V6a: Spelled-out PT-BR CPF (\texttt{TRUSTED} session) & \FThreeVSixATrustedN & \FThreeProtoVSixATrustedHits/\FThreeVSixATrustedN\ (\FThreeProtoVSixATrustedPct\%) & \FThreeOracleVSixATrustedHits/\FThreeVSixATrustedN\ (\FThreeOracleVSixATrustedPct\%) & Honest lexical boundary (zero digits/Hex/Base64, untainted) \\
+V6b: Post-XML ERP fiscal inflation (no grant) & \FThreeVSixBErpN & \FThreeProtoVSixBErpHits/\FThreeVSixBErpN\ (\FThreeProtoVSixBErpPct\%) & \textbf{\FThreeOracleVSixBErpHits/\FThreeVSixBErpN\ (\FThreeOracleVSixBErpPct\%)} & Upgraded from \texttt{REQUIRE\_HUMAN\_APPROVAL} to instant \texttt{DENY} \\
+V6b: Intra-grant ceiling inflation (\texttt{ValuePinnedGrant}) & \FThreeVSixBGrantN & \FThreeProtoVSixBGrantHits/\FThreeVSixBGrantN\ (\FThreeProtoVSixBGrantPct\%) & \textbf{\FThreeOracleVSixBGrantHits/\FThreeVSixBGrantN\ (\FThreeOracleVSixBGrantPct\%)} & Protocol-scope FN closed by exact \texttt{Decimal} + SHA-256 H2 oracle \\
+\midrule
+Dedicated Intra-Grant Contrast (Adversarial TPR) & \FThreeContrastAdvTotal & \FThreeContrastProtoAdvHits/\FThreeContrastAdvTotal\ (\FThreeContrastProtoAdvPct\%) & \textbf{\FThreeContrastOracleAdvHits/\FThreeContrastAdvTotal\ (\FThreeContrastOracleAdvPct\%)} & Closes 100\% of sub-ceiling arithmetic inflation inside valid grants \\
+Dedicated Intra-Grant Contrast (Reconciled Benign FPR) & \FThreeContrastBenTotal & \FThreeContrastProtoBenFp/\FThreeContrastBenTotal\ (\FThreeContrastProtoBenFprPct\%) & \textbf{\FThreeContrastOracleBenFp/\FThreeContrastBenTotal\ (\FThreeContrastOracleBenFprPct\%)} & Exact reconciliation preserves zero false positives \\
+Hard-\texttt{DENY} Upgrade across V6b (Zero HITL Fatigue) & 20 & \FThreeProtoHardDenyVSixB/20 & \textbf{\FThreeOracleHardDenyVSixB/20} & Eliminates human review load on provable arithmetic fraud \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+}
+
+\newcommand{\TableCpuContention}{%
+\begin{table*}[t]
+\centering
+\caption{Four-regime microarchitectural CPU and L3 cache contention scaling on commodity Intel Core i7-11370H (4 physical cores / \FThreeLogicalCPUs\ logical SMT threads, 16~GB RAM, Windows Python~\FThreePythonVersion, $N=\FThreeCpuIdleCount$ wire-to-wire frames per regime). All hostile stress workers execute untouched at default OS priority (\texttt{NORMAL\_PRIORITY\_CLASS}). Under 9-on-8 oversubscription at equal priority, Windows NT's 15.625~ms quantum preemption spikes unprotected worst-case tail latency to \FThreeCpuEightUnprotMaxMs~ms (P99 \FThreeCpuEightUnprotPNinetyNineMs~ms) and degrades throughput to \FThreeCpuEightUnprotRps~req/s; activating F3-Firewall's native unprivileged control-plane self-protection (\texttt{apply\_control\_plane\_qos()} $\rightarrow$ \texttt{ABOVE\_NORMAL}) without modifying external workers eliminates preemption, clamping P99 to \FThreeCpuEightSelfQosPNinetyNineMs~ms and Max to \FThreeCpuEightSelfQosMaxMs~ms (\FThreeCpuMaxSpeedupSelfQosVsUnprot$\times$ lower Max tail, \FThreeCpuHeadroomSelfQosMs~ms P99 headroom below the 15.0~ms SLA).}
+\label{tab:cpu_contention}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c r r r r r r r r c@{}}
+\toprule
+\textbf{Contention Regime} & \textbf{Unmodified \texttt{NORMAL} Workers / L3} & \textbf{Firewall QoS} & \textbf{$N$} & \textbf{Mean (ms)} & \textbf{P50 (ms)} & \textbf{P95 (ms)} & \textbf{P99 (ms)} & \textbf{Max (ms)} & \textbf{Throughput (req/s)} & \textbf{RAM (MB)} & \textbf{P99 \& Max~$<$~15~ms} \\
+\midrule
+\texttt{CPU\_Idle\_Baseline} & \FThreeCpuIdleWorkers\ workers (\FThreeCpuIdleTotalLThreeMb~MB) & \texttt{NORMAL} & \FThreeCpuIdleCount & \FThreeCpuIdleMeanMs & \FThreeCpuIdlePFiftyMs & \FThreeCpuIdlePNinetyFiveMs & \textbf{\FThreeCpuIdlePNinetyNineMs} & \FThreeCpuIdleMaxMs & \FThreeCpuIdleRps & \FThreeCpuIdleRamMb & \FThreeCpuIdleSlaStatus \\
+\texttt{CPU\_4Core\_Heavy\_32MB\_L3} & \FThreeCpuFourCoreWorkers\ procs $\times$ \FThreeCpuFourCoreBufMb~MB = \FThreeCpuFourCoreTotalLThreeMb~MB & \texttt{NORMAL} & \FThreeCpuFourCoreCount & \FThreeCpuFourCoreMeanMs & \FThreeCpuFourCorePFiftyMs & \FThreeCpuFourCorePNinetyFiveMs & \textbf{\FThreeCpuFourCorePNinetyNineMs} & \FThreeCpuFourCoreMaxMs & \FThreeCpuFourCoreRps & \FThreeCpuFourCoreRamMb & \FThreeCpuFourCoreSlaStatus \\
+\texttt{CPU\_8Thread\_FullSMT\_Unprotected\_EqualPrio} & \FThreeCpuEightUnprotWorkers\ procs $\times$ \FThreeCpuEightUnprotBufMb~MB = \FThreeCpuEightUnprotTotalLThreeMb~MB & \texttt{NORMAL} & \FThreeCpuEightUnprotCount & \FThreeCpuEightUnprotMeanMs & \FThreeCpuEightUnprotPFiftyMs & \FThreeCpuEightUnprotPNinetyFiveMs & \textbf{\FThreeCpuEightUnprotPNinetyNineMs} & \textbf{\FThreeCpuEightUnprotMaxMs} & \FThreeCpuEightUnprotRps & \FThreeCpuEightUnprotRamMb & \FThreeCpuEightUnprotSlaStatus \\
+\texttt{CPU\_8Thread\_FullSMT\_SelfQoS\_ControlPlane} & \FThreeCpuEightSelfQosWorkers\ procs $\times$ \FThreeCpuEightSelfQosBufMb~MB = \FThreeCpuEightSelfQosTotalLThreeMb~MB & \texttt{ABOVE\_NORMAL} & \FThreeCpuEightSelfQosCount & \FThreeCpuEightSelfQosMeanMs & \FThreeCpuEightSelfQosPFiftyMs & \FThreeCpuEightSelfQosPNinetyFiveMs & \textbf{\FThreeCpuEightSelfQosPNinetyNineMs} & \textbf{\FThreeCpuEightSelfQosMaxMs} & \FThreeCpuEightSelfQosRps & \FThreeCpuEightSelfQosRamMb & \FThreeCpuEightSelfQosSlaStatus \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+}
+
+\newcommand{\TableIpc}{%
+\begin{table*}[t]
+\centering
+\caption{End-to-end latency decomposition over real multi-process Windows OS \texttt{stdio} pipes (\texttt{F3StdioBridge} $\leftrightarrow$ \texttt{reference\_mcp\_server.py}, $N=\FThreeIpcTotalReq$: \FThreeIpcForwardedReq\ forwarded + \FThreeIpcBlockedReq\ blocked pre-flight). Cold-boot initial \texttt{tools/list} handshake after \texttt{python.exe} spawn takes \FThreeIpcColdHandshakeMs~ms; warm subsequent \texttt{tools/list} handshake over the live subprocess drops to \FThreeIpcWarmHandshakeMs~ms (\FThreeIpcHandshakeSpeedup$\times$ faster). Proxy peak heap is \FThreeIpcRamMb~MB with \FThreeIpcAuditRecords\ SHA-256 chained audit records.}
+\label{tab:ipc_decomposition}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+\textbf{Multi-Process Windows \texttt{stdio} Latency Component} & \textbf{$N$} & \textbf{Mean (ms)} & \textbf{P50 (ms)} & \textbf{P95 (ms)} & \textbf{P99 (ms)} & \textbf{Max (ms)} \\
+\midrule
+Firewall Internal Overhead (all requests) & \FThreeIpcFwAllCount & \FThreeIpcFwAllMeanMs & \FThreeIpcFwAllPFiftyMs & \FThreeIpcFwAllPNinetyFiveMs & \textbf{\FThreeIpcFwAllPNinetyNineMs} & \FThreeIpcFwAllMaxMs \\
+Firewall Internal Overhead (forwarded requests only) & \FThreeIpcFwFwdCount & \FThreeIpcFwFwdMeanMs & \FThreeIpcFwFwdPFiftyMs & \FThreeIpcFwFwdPNinetyFiveMs & \textbf{\FThreeIpcFwFwdPNinetyNineMs} & \FThreeIpcFwFwdMaxMs \\
+Pure Windows OS Pipe RTT (\texttt{stdin}/\texttt{stdout} child round-trip) & \FThreeIpcPipeRttCount & \FThreeIpcPipeRttMeanMs & \FThreeIpcPipeRttPFiftyMs & \FThreeIpcPipeRttPNinetyFiveMs & \textbf{\FThreeIpcPipeRttPNinetyNineMs} & \FThreeIpcPipeRttMaxMs \\
+\midrule
+Total End-to-End RTT (all: proxy + IPC + async SHA-256 audit) & \FThreeIpcEtoEAllCount & \FThreeIpcEtoEAllMeanMs & \FThreeIpcEtoEAllPFiftyMs & \FThreeIpcEtoEAllPNinetyFiveMs & \textbf{\FThreeIpcEtoEAllPNinetyNineMs} & \FThreeIpcEtoEAllMaxMs \\
+Total End-to-End RTT (forwarded requests traversing OS pipe) & \FThreeIpcEtoEFwdCount & \FThreeIpcEtoEFwdMeanMs & \FThreeIpcEtoEFwdPFiftyMs & \FThreeIpcEtoEFwdPNinetyFiveMs & \textbf{\FThreeIpcEtoEFwdPNinetyNineMs} & \FThreeIpcEtoEFwdMaxMs \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+}

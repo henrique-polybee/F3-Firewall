@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "f3-firewall"
+version = "1.0.0"
+description = "Middleware deterministico fail-closed wire-to-wire e ponte IPC stdio multi-processo com handshake dinamico de schemas, proveniencia, concessoes com orcamento, HITL single-use, isolamento A2A, oraculos de dominio H2 e dossie regulatorios LGPD/ANPD/CNJ para MCP e A2A / JSON-RPC 2.0 (Pesquisa H5 Polybee)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.14"
+dependencies = []
+authors = [
+    { name = "Henrique (Polybee AI Research - H5)" }
+]
+keywords = ["mcp", "a2a", "json-rpc", "ai-security", "firewall", "stdio-ipc", "lgpd", "anpd", "cnj", "audit-chain"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://polybee.ai"
+Repository = "https://github.com/henrique-polybee/F3-Firewall"
+Issues = "https://github.com/henrique-polybee/F3-Firewall/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
