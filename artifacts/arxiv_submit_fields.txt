@@ -1,0 +1,28 @@
+================================================================================
+arXiv.org Web Submission Fields (https://arxiv.org/submit) — F3-Firewall v1.0.0
+Auto-generated deterministically by scripts/generate_paper_macros.py
+================================================================================
+
+Title:
+F3-Firewall: Deterministic Provenance-Aware Capability Enforcement and Executable Governance for Agentic Protocols (MCP and A2A) on Commodity CPUs
+
+Authors:
+Henrique Oliveira
+
+Primary Category:
+cs.CR (Cross-list: cs.AI, cs.SE)
+
+Comments:
+14 pages, 4 tables. Open-core Python 3.14 stdlib-only reference implementation, 33 unit/IPC tests, and 1:1 reproducible evaluation pipeline at https://github.com/henrique-polybee/F3-Firewall (run `python -W error scripts/reproduce_all.py`). Zenodo Version DOI: 10.5281/zenodo.24844956 (Concept DOI: 10.5281/zenodo.24844955).
+
+Report-no:
+Polybee-TR-2027-H5-01
+
+DOI:
+10.5281/zenodo.24844956
+
+ACM-class:
+D.4.6; I.2.11; K.6.5
+
+Abstract (1862 / 1920 chars):
+Standardized agentic protocols - Model Context Protocol (MCP) and Agent2Agent (A2A) over JSON-RPC 2.0 - expose autonomous AI systems to unauthorized tool invocation, cross-tenant task hijacking, live schema rug-pulls, and obfuscated PII exfiltration. Neural or LLM-as-a-Judge guardrails incur high latency/cost and remain recursively vulnerable to prompt injection. We present F3-Firewall (v1.0.0), a zero-dependency, zero-regex, fail-closed deterministic wire and stdio IPC security middleware in pure Python 3.14.0 stdlib for commodity CPUs. F3-Firewall enforces signed capability contracts, a monotonic taint lattice with anti-laundering replay filters, exact-Decimal budgeted ValuePinnedGrant tokens, single-use HITL approvals, live tools/list schema handshakes, linear $O(n)$ ReDoS-free symbolic/PII inspection (incl. RFB 2026 alphanumeric CNPJ), optional H2 domain oracles, and $O(1)$ SHA-256 tamper-evident audit chains mapped to LGPD, ANPD Res. 30/2025, CNJ Res. 615/2025, and the EU AI Act. On a stratified benchmark ($N=640$, seed 202701; 200 hard benign legal/fiscal traces, 440 attacks across V1-V6), F3-Firewall achieves 100.00% TPR (400/400, 95% Wilson CI [99.05%, 100.00%]) on V1-V5 and 99.09% global TPR at 0.00% FPR, vs. 63.50% FPR and 4.09% TPR for a lexical baseline. Adding a deterministic fiscal oracle raises global TPR to 99.55% (438/440) and closes 100.0% (20/20) of intra-grant inflation attacks at 0.00% FPR. On an Intel Core i7-11370H (4 cores/8 SMT threads, 16 GB RAM), wire P99 is 0.310 ms (2.47 MB RAM); under 100% 8-thread SMT oversubscription by unmodified NORMAL workloads, unprivileged Self-QoS (apply_control_plane_qos()) eliminates Windows NT quantum preemption (P99 17.545 ms, Max 21.192 ms to P99 0.352 ms, Max 0.366 ms; 57.9x lower tail). Over real Windows stdio pipes, internal P99 overhead is 0.558 ms (E2E P99 1.613 ms).

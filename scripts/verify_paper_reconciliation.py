@@ -31,6 +31,8 @@ if str(_SCRIPTS_DIR) not in sys.path:
 
 from generate_paper_macros import (
     build_metrics_specs,
+    extract_arxiv_submit_abstract,
+    render_arxiv_submit_fields,
     render_main_bbl,
     render_relatorio_tecnico_ptbr,
 )
@@ -45,7 +47,9 @@ _TABLES_TEX_PATH: Path = _PAPER_DIR / "generated_tables.tex"
 _BIB_PATH: Path = _PAPER_DIR / "references.bib"
 _BBL_PATH: Path = _PAPER_DIR / "main.bbl"
 _RELATORIO_PTBR_PATH: Path = _PAPER_DIR / "relatorio_tecnico_ptbr.md"
+_ARXIV_SUBMIT_FIELDS_PATH: Path = _ARTIFACTS_DIR / "arxiv_submit_fields.txt"
 _ARXIV_TARBALL_PATH: Path = _ARTIFACTS_DIR / "arxiv_submission_f3_firewall_v1.tar.gz"
+_ARXIV_ABSTRACT_MAX_CHARS: int = 1920
 
 _EXEMPT_UNDERSCORE_CMDS: frozenset[str] = frozenset(
     {
@@ -81,6 +85,8 @@ class VerificationSummary:
     refs_verified_unique: int
     reconciled_metrics: int
     relatorio_ptbr_reconciled: bool
+    arxiv_submit_fields_reconciled: bool
+    arxiv_abstract_chars: int
     tarball_bytes: int
     tarball_members: tuple[str, ...]
     errors: tuple[str, ...]
@@ -492,12 +498,13 @@ def verify_and_package_paper() -> VerificationSummary:
         _BIB_PATH,
         _BBL_PATH,
         _RELATORIO_PTBR_PATH,
+        _ARXIV_SUBMIT_FIELDS_PATH,
     )
     for path in required_paths:
         if not path.is_file():
             errors.append(f"Arquivo obrigatorio ausente: {path.relative_to(_REPO_ROOT).as_posix()}")
     if errors:
-        return VerificationSummary(0, 0, 0, 0, 0, 0, 0, 0, False, 0, (), tuple(errors))
+        return VerificationSummary(0, 0, 0, 0, 0, 0, 0, 0, False, False, 0, 0, (), tuple(errors))
 
     main_raw = _MAIN_TEX_PATH.read_text(encoding="utf-8")
     metrics_raw = _METRICS_TEX_PATH.read_text(encoding="utf-8")
@@ -505,6 +512,7 @@ def verify_and_package_paper() -> VerificationSummary:
     bib_raw = _BIB_PATH.read_text(encoding="utf-8")
     bbl_raw = _BBL_PATH.read_text(encoding="utf-8")
     relatorio_raw = _RELATORIO_PTBR_PATH.read_text(encoding="utf-8")
+    arxiv_fields_raw = _ARXIV_SUBMIT_FIELDS_PATH.read_text(encoding="utf-8")
 
     # Verify mandatory arXiv AutoTeX pdflatex directive on line 1 of paper/main.tex
     main_lines = main_raw.splitlines()
@@ -617,6 +625,36 @@ def verify_and_package_paper() -> VerificationSummary:
             "Reconciliacao 1:1 falhou: paper/relatorio_tecnico_ptbr.md diverge da geracao deterministica atual."
         )
 
+    # Validate artifacts/arxiv_submit_fields.txt (1:1 sync, <= 1920 chars Abstract, zero \FThree macros)
+    arxiv_fields_ok = False
+    arxiv_abstract_chars = 0
+    if "\\FThree" in arxiv_fields_raw:
+        errors.append(
+            "artifacts/arxiv_submit_fields.txt contem comando '\\FThree' nao expandido."
+        )
+    try:
+        expected_fields_text, _ = render_arxiv_submit_fields(main_raw, expected_specs)
+        actual_abstract = extract_arxiv_submit_abstract(arxiv_fields_raw)
+        arxiv_abstract_chars = len(actual_abstract)
+        if arxiv_abstract_chars == 0:
+            errors.append("Abstract vazio em artifacts/arxiv_submit_fields.txt.")
+        elif arxiv_abstract_chars > _ARXIV_ABSTRACT_MAX_CHARS:
+            errors.append(
+                f"Abstract em artifacts/arxiv_submit_fields.txt excede limite do arXiv "
+                f"({arxiv_abstract_chars} > {_ARXIV_ABSTRACT_MAX_CHARS} chars)."
+            )
+        if arxiv_fields_raw != expected_fields_text:
+            errors.append(
+                "Reconciliacao 1:1 falhou: artifacts/arxiv_submit_fields.txt diverge da geracao deterministica atual."
+            )
+        elif (
+            "\\FThree" not in arxiv_fields_raw
+            and 0 < arxiv_abstract_chars <= _ARXIV_ABSTRACT_MAX_CHARS
+        ):
+            arxiv_fields_ok = True
+    except (KeyError, ValueError) as exc:
+        errors.append(f"Validacao de artifacts/arxiv_submit_fields.txt falhou: {exc}")
+
     # (f) Package deterministic arXiv submission tarball (4 compilable files at root, excluding references.bib)
     tarball_bytes = 0
     tarball_members: tuple[str, ...] = ()
@@ -641,6 +679,8 @@ def verify_and_package_paper() -> VerificationSummary:
         refs_verified_unique=len(ref_keys),
         reconciled_metrics=reconciled_count,
         relatorio_ptbr_reconciled=relatorio_ok,
+        arxiv_submit_fields_reconciled=arxiv_fields_ok,
+        arxiv_abstract_chars=arxiv_abstract_chars,
         tarball_bytes=tarball_bytes,
         tarball_members=tarball_members,
         errors=tuple(errors),
@@ -658,6 +698,8 @@ def main() -> int:
         f"citations_vs_bbl={summary.citations_verified_unique}/{summary.bbl_entries_verified} | "
         f"refs_verified={summary.refs_verified_unique}/{summary.labels_defined} | "
         f"relatorio_ptbr={'SYNC_1:1' if summary.relatorio_ptbr_reconciled else 'STALE'} | "
+        f"arxiv_submit_fields={'SYNC_1:1' if summary.arxiv_submit_fields_reconciled else 'STALE'} "
+        f"(abstract={summary.arxiv_abstract_chars}/{_ARXIV_ABSTRACT_MAX_CHARS}) | "
         f"arxiv_tarball_bytes={summary.tarball_bytes:,d} | "
         f"status={'PASS (0 erros)' if summary.passed else 'FAIL'}"
     )

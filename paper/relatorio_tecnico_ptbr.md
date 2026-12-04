@@ -4,8 +4,8 @@
 # Relatório Técnico Executivo — F3-Firewall v1.0.0 (Pesquisa H5 — Polybee AI Research)
 
 **Título Científico:** *F3-Firewall: Deterministic Provenance-Aware Capability Enforcement and Executable Governance for Agentic Protocols (MCP and A2A) on Commodity CPUs*  
-**Autoria:** Henrique — Polybee AI Research (Linha de Pesquisa H5)  
-**Publicação & Código Aberto (Licença MIT):** [https://github.com/henrique-polybee/F3-Firewall](https://github.com/henrique-polybee/F3-Firewall) | [https://polybee.ai](https://polybee.ai)  
+**Autoria:** Henrique Oliveira — Polybee AI Research (Linha de Pesquisa H5) | ORCID: [0009-0004-2730-292X](https://orcid.org/0009-0004-2730-292X)  
+**Publicação, DOI & Código Aberto (Licença MIT):** [https://github.com/henrique-polybee/F3-Firewall](https://github.com/henrique-polybee/F3-Firewall) | Zenodo Version DOI: [10.5281/zenodo.24844956](https://doi.org/10.5281/zenodo.24844956) (Concept DOI: [10.5281/zenodo.24844955](https://doi.org/10.5281/zenodo.24844955)) | [https://polybee.ai](https://polybee.ai)  
 **Finalidade:** Documento técnico de divulgação científica (`polybee.ai/research`) e anexo técnico-probatório para submissões de fomento à P&D (**FAPESP PIPE**, **EMBRAPII**, **REDATA**) e conformidade regulatória nacional.  
 **Contrato Canônico Verificado:** `polybee-br-mcp-ops-v1.0` (`v1.0.0`, `contract_sha256 = 0b44c159bb0e2dd001940f623c1b9b2850b874bec576bf6e253bcc9d5055c79d`)  
 **Reprodutibilidade:** 100% Python `3.14.0` Standard Library | Zero dependências externas | Zero expressões regulares (`re`) | `seed = 202701` | Verificação única via `python -W error scripts/reproduce_all.py`.

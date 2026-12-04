@@ -5,11 +5,12 @@ version: "1.0.0"
 date-released: "2027-01-15"
 type: software
 license: MIT
+doi: "10.5281/zenodo.24844956"
 authors:
-  - name: "Henrique"
-    affiliation: "Polybee AI Research"
-  - name: "Polybee AI Research (Track H5)"
-    affiliation: "Polybee"
+  - given-names: "Henrique"
+    family-names: "Oliveira"
+    orcid: "https://orcid.org/0009-0004-2730-292X"
+    affiliation: "Polybee AI Research (Track H5)"
 abstract: >
   F3-Firewall v1.0.0 is a 100% Python standard-library, zero-regex, fail-closed
   wire-to-wire security middleware for Model Context Protocol (MCP) and
@@ -37,6 +38,12 @@ keywords:
 repository-code: "https://github.com/henrique-polybee/F3-Firewall"
 url: "https://github.com/henrique-polybee/F3-Firewall"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24844956"
+    description: "Zenodo Version DOI for F3-Firewall v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.24844955"
+    description: "Zenodo Concept DOI representing all versions of F3-Firewall"
   - type: other
     value: "Polybee-H5-F3-Firewall-v1.0.0-Q1-2027"
     description: "Polybee AI Research Track H5 scientific release identifier (Q1 2027)"

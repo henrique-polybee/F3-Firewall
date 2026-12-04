@@ -1,12 +1,13 @@
 # F3-Firewall v1.0.0 (Pesquisa H5 — Polybee AI Research)
 
 [![F3-Firewall CI](https://github.com/henrique-polybee/F3-Firewall/actions/workflows/ci.yml/badge.svg)](https://github.com/henrique-polybee/F3-Firewall/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24844956.svg)](https://doi.org/10.5281/zenodo.24844956)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.14+](https://img.shields.io/badge/Python-3.14%2B%20stdlib--only-brightgreen.svg)](pyproject.toml)
 
 **Acesso Rápido:** [Preprint Científico arXiv (`paper/main.tex`)](paper/main.tex) | [Relatório Técnico Executivo PT-BR (`paper/relatorio_tecnico_ptbr.md`)](paper/relatorio_tecnico_ptbr.md) | [Dossiê Regulatório LGPD/ANPD/CNJ (`artifacts/regulatory_dossier_v1.md`)](artifacts/regulatory_dossier_v1.md) | [Política de Segurança (`SECURITY.md`)](SECURITY.md)
 
-**Repositório Oficial:** [https://github.com/henrique-polybee/F3-Firewall](https://github.com/henrique-polybee/F3-Firewall) | **Autoria:** Henrique (Polybee AI Research — [https://polybee.ai](https://polybee.ai))
+**Repositório Oficial:** [https://github.com/henrique-polybee/F3-Firewall](https://github.com/henrique-polybee/F3-Firewall) | **DOI (Zenodo v1.0.0):** [10.5281/zenodo.24844956](https://doi.org/10.5281/zenodo.24844956) (Concept DOI: [10.5281/zenodo.24844955](https://doi.org/10.5281/zenodo.24844955)) | **Autoria:** Henrique Oliveira ([ORCID 0009-0004-2730-292X](https://orcid.org/0009-0004-2730-292X) — Polybee AI Research, [https://polybee.ai](https://polybee.ai))
 
 Middleware determinístico *fail-closed* **wire-to-wire** (`bytes -> bytes` JSON-RPC 2.0) e **ponte IPC `stdio` multi-processo real** de segurança, descoberta dinâmica de schemas anti *live Rug-Pull*, controle de proveniência (*taint tracking*), concessões ancoradas por valor com orçamento anti *salami-slicing* (`ValuePinnedGrant`), aprovação humana verificável *Single-Use* (`HumanApprovalToken`), isolamento **A2A** anti *Zombie Task Revival*, predicados determinísticos de domínio opcionais (**conexão H5 + H2**), auditoria criptográfica encadeada em SHA-256 e compilação automática de **Dossiê Regulatório (LGPD Art. 20 / ANPD Res. 30/2025 / CNJ Res. 615/2025)** para protocolos agênticos **Model Context Protocol (MCP)** e **Agent2Agent (A2A)**.
 
@@ -95,4 +96,4 @@ python -W error scripts/run_paper_evaluation.py
 
 ## Licença e Citação
 
-Distribuído sob licença **MIT** ([`LICENSE`](LICENSE)). Para citações acadêmicas, utilize [`CITATION.cff`](CITATION.cff) ou consulte [https://github.com/henrique-polybee/F3-Firewall](https://github.com/henrique-polybee/F3-Firewall).
+Distribuído sob licença **MIT** ([`LICENSE`](LICENSE)). Para citações acadêmicas, utilize [`CITATION.cff`](CITATION.cff), o Version DOI Zenodo [10.5281/zenodo.24844956](https://doi.org/10.5281/zenodo.24844956) (Concept DOI [10.5281/zenodo.24844955](https://doi.org/10.5281/zenodo.24844955)), ou consulte [https://github.com/henrique-polybee/F3-Firewall](https://github.com/henrique-polybee/F3-Firewall).

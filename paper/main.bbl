@@ -74,22 +74,22 @@ Norm Hardy.
 \newblock The Confused Deputy (or Why Capabilities Might Have Been Invented).
 \newblock \emph{ACM SIGOPS Operating Systems Review}, 22(4):36--38, 1988.
 
-\bibitem{polybee2026f3agi}
-Henrique.
-\newblock {F3-AGI} v4.0: Frugal Neuro-Symbolic Synthesis, Continuous Learning, and Active Inference on Commodity CPUs.
-\newblock Polybee AI Research, \url{https://doi.org/10.5281/zenodo.23816665}, 2026.
-\newblock arXiv:2611.13325 [cs.AI].
-
-\bibitem{polybee2026f3swarm}
-Henrique.
-\newblock {F3-Swarm} v1.5.2: Deterministic Multi-Agent Orchestration and Verification Architecture.
-\newblock Polybee AI Research, \url{https://doi.org/10.5281/zenodo.24095260}, 2026.
-
 \bibitem{invariant2025mcp}
 Invariant Labs.
 \newblock {MCP} Security Notification: Tool Poisoning Attacks.
 \newblock \url{https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks}, April 2025.
 \newblock Security advisory documenting MCP description poisoning and schema rug-pull attacks.
+
+\bibitem{polybee2026f3agi}
+Henrique Oliveira.
+\newblock {F3-AGI} v4.0: Frugal Neuro-Symbolic Synthesis, Continuous Learning, and Active Inference on Commodity CPUs.
+\newblock Polybee AI Research (ORCID 0009-0004-2730-292X), \url{https://doi.org/10.5281/zenodo.23816665}, 2026.
+\newblock arXiv:2611.13325 [cs.AI].
+
+\bibitem{polybee2026f3swarm}
+Henrique Oliveira.
+\newblock {F3-Swarm} v1.5.2: Deterministic Multi-Agent Orchestration and Verification Architecture.
+\newblock Polybee AI Research (ORCID 0009-0004-2730-292X), \url{https://doi.org/10.5281/zenodo.24095260}, 2026.
 
 \bibitem{rfb2024in2229}
 Receita Federal do Brasil (RFB).

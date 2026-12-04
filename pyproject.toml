@@ -11,7 +11,7 @@ license = { text = "MIT" }
 requires-python = ">=3.14"
 dependencies = []
 authors = [
-    { name = "Henrique (Polybee AI Research - H5)" }
+    { name = "Henrique Oliveira" }
 ]
 keywords = ["mcp", "a2a", "json-rpc", "ai-security", "firewall", "stdio-ipc", "lgpd", "anpd", "cnj", "audit-chain"]
 classifiers = [
@@ -28,6 +28,8 @@ classifiers = [
 Homepage = "https://polybee.ai"
 Repository = "https://github.com/henrique-polybee/F3-Firewall"
 Issues = "https://github.com/henrique-polybee/F3-Firewall/issues"
+DOI = "https://doi.org/10.5281/zenodo.24844956"
+ORCID = "https://orcid.org/0009-0004-2730-292X"
 
 [tool.setuptools.packages.find]
 where = ["src"]

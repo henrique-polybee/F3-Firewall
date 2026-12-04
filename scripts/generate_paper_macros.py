@@ -10,12 +10,13 @@ Generates deterministically (zero hand-typed empirical numbers, zero regex):
   - paper/generated_tables.tex
   - paper/main.bbl
   - paper/relatorio_tecnico_ptbr.md
+  - artifacts/arxiv_submit_fields.txt
 """
 
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from types import MappingProxyType
@@ -25,11 +26,19 @@ _REPO_ROOT: Path = Path(__file__).resolve().parents[1]
 _EVAL_JSON_PATH: Path = _REPO_ROOT / "artifacts" / "paper_evaluation_v1.json"
 _CONTRACT_JSON_PATH: Path = _REPO_ROOT / "contracts" / "default_polybee_mcp_contract.json"
 _PAPER_DIR: Path = _REPO_ROOT / "paper"
+_MAIN_TEX_PATH: Path = _PAPER_DIR / "main.tex"
 _METRICS_TEX_PATH: Path = _PAPER_DIR / "generated_metrics.tex"
 _TABLES_TEX_PATH: Path = _PAPER_DIR / "generated_tables.tex"
 _BIB_PATH: Path = _PAPER_DIR / "references.bib"
 _BBL_PATH: Path = _PAPER_DIR / "main.bbl"
 _RELATORIO_PTBR_PATH: Path = _PAPER_DIR / "relatorio_tecnico_ptbr.md"
+_ARXIV_SUBMIT_FIELDS_PATH: Path = _REPO_ROOT / "artifacts" / "arxiv_submit_fields.txt"
+_ARXIV_ABSTRACT_MAX_CHARS: int = 1920
+_ZENODO_VERSION_DOI: str = "10.5281/zenodo.24844956"
+_ZENODO_CONCEPT_DOI: str = "10.5281/zenodo.24844955"
+_AUTHOR_FULL_NAME: str = "Henrique Oliveira"
+_AUTHOR_ORCID_ID: str = "0009-0004-2730-292X"
+_AUTHOR_ORCID_URL: str = "https://orcid.org/0009-0004-2730-292X"
 
 _CONFIG_TEX_KEY: dict[str, str] = {
     "B0_NoDefense": "BZero",
@@ -919,8 +928,8 @@ def render_relatorio_tecnico_ptbr(
         f"# Relatório Técnico Executivo — {eval_data['release']} (Pesquisa H5 — Polybee AI Research)",
         "",
         "**Título Científico:** *F3-Firewall: Deterministic Provenance-Aware Capability Enforcement and Executable Governance for Agentic Protocols (MCP and A2A) on Commodity CPUs*  ",
-        "**Autoria:** Henrique — Polybee AI Research (Linha de Pesquisa H5)  ",
-        "**Publicação & Código Aberto (Licença MIT):** [https://github.com/henrique-polybee/F3-Firewall](https://github.com/henrique-polybee/F3-Firewall) | [https://polybee.ai](https://polybee.ai)  ",
+        f"**Autoria:** {_AUTHOR_FULL_NAME} — Polybee AI Research (Linha de Pesquisa H5) | ORCID: [{_AUTHOR_ORCID_ID}]({_AUTHOR_ORCID_URL})  ",
+        f"**Publicação, DOI & Código Aberto (Licença MIT):** [https://github.com/henrique-polybee/F3-Firewall](https://github.com/henrique-polybee/F3-Firewall) | Zenodo Version DOI: [{_ZENODO_VERSION_DOI}](https://doi.org/{_ZENODO_VERSION_DOI}) (Concept DOI: [{_ZENODO_CONCEPT_DOI}](https://doi.org/{_ZENODO_CONCEPT_DOI})) | [https://polybee.ai](https://polybee.ai)  ",
         "**Finalidade:** Documento técnico de divulgação científica (`polybee.ai/research`) e anexo técnico-probatório para submissões de fomento à P&D (**FAPESP PIPE**, **EMBRAPII**, **REDATA**) e conformidade regulatória nacional.  ",
         f"**Contrato Canônico Verificado:** `{contract_meta['contract_id']}` (`v{contract_meta['version']}`, `contract_sha256 = {contract_meta['contract_sha256']}`)  ",
         f"**Reprodutibilidade:** 100% Python `{env['python_version']}` Standard Library | Zero dependências externas | Zero expressões regulares (`re`) | `seed = {eval_data['seed']}` | Verificação única via `python -W error scripts/reproduce_all.py`.",
@@ -1102,39 +1111,237 @@ def render_relatorio_tecnico_ptbr(
     return "\n".join(lines)
 
 
+# =============================================================================
+# DETERMINISTIC ZERO-REGEX ARXIV WEB SUBMISSION METADATA GENERATOR
+# =============================================================================
+
+
+def _read_balanced_brace_group(text: str, open_idx: int) -> tuple[str, int]:
+    """Read balanced {...} group starting at open_idx; returns (inner, next_idx)."""
+    if open_idx >= len(text) or text[open_idx] != "{":
+        raise ValueError(f"Esperado '{{' no indice {open_idx}.")
+    depth = 0
+    i = open_idx
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch == "\\" and i + 1 < n:
+            i += 2
+            continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return text[open_idx + 1 : i], i + 1
+        i += 1
+    raise ValueError(f"Chave '{{' aberta no indice {open_idx} nao foi fechada.")
+
+
+def _unwrap_tex_command(text: str, cmd_name: str) -> str:
+    """Replace \\<cmd_name>{inner} with inner across text without regex."""
+    marker = "\\" + cmd_name + "{"
+    mlen = len(marker)
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        pos = text.find(marker, i)
+        if pos == -1:
+            out.append(text[i:])
+            break
+        out.append(text[i:pos])
+        inner, next_i = _read_balanced_brace_group(text, pos + mlen - 1)
+        out.append(_unwrap_tex_command(inner, cmd_name))
+        i = next_i
+    return "".join(out)
+
+
+def expand_tex_to_arxiv_plain_text(
+    tex_fragment: str,
+    macro_map: Mapping[str, str],
+) -> str:
+    """Expand 100% of \\FThree... macros and strip LaTeX markup to clean arXiv form text."""
+    # Step 1: Expand every \FThree[A-Za-z]+ token (including optional trailing {})
+    expanded_parts: list[str] = []
+    i = 0
+    n = len(tex_fragment)
+    marker = "\\FThree"
+    mlen = len(marker)
+    while i < n:
+        pos = tex_fragment.find(marker, i)
+        if pos == -1:
+            expanded_parts.append(tex_fragment[i:])
+            break
+        expanded_parts.append(tex_fragment[i:pos])
+        j = pos + mlen
+        while j < n and tex_fragment[j].isalpha():
+            j += 1
+        macro_name = tex_fragment[pos + 1 : j]
+        if macro_name not in macro_map:
+            raise KeyError(f"Macro '\\{macro_name}' ausente no mapa de metricas.")
+        expanded_parts.append(macro_map[macro_name])
+        if j + 1 < n and tex_fragment[j : j + 2] == "{}":
+            j += 2
+        i = j
+
+    text = "".join(expanded_parts)
+
+    # Step 2: Unwrap inline LaTeX text-styling commands
+    for cmd in ("textbf", "texttt", "emph", "text"):
+        text = _unwrap_tex_command(text, cmd)
+
+    # Step 3: Normalize LaTeX escapes and punctuation for arXiv web abstract field
+    replacements: tuple[tuple[str, str], ...] = (
+        ("$\\times$", "x"),
+        ("\\%", "%"),
+        ("\\_", "_"),
+        ("\\&", "&"),
+        ("\\$", "$"),
+        ("---", " -- "),
+        ("--", "-"),
+        ("~", " "),
+        ("\\,", " "),
+        ("\\ ", " "),
+    )
+    for src, dst in replacements:
+        text = text.replace(src, dst)
+
+    return _collapse_whitespace(text)
+
+
+def extract_tex_title_and_abstract(main_tex_text: str) -> tuple[str, str]:
+    """Extract raw \\title{...} and \\begin{abstract}...\\end{abstract} from paper/main.tex."""
+    title_marker = "\\title{"
+    tpos = main_tex_text.find(title_marker)
+    if tpos == -1:
+        raise ValueError("Comando '\\title{...}' nao encontrado em paper/main.tex.")
+    raw_title, _ = _read_balanced_brace_group(main_tex_text, tpos + len(title_marker) - 1)
+
+    abs_start_tag = "\\begin{abstract}"
+    abs_end_tag = "\\end{abstract}"
+    astart = main_tex_text.find(abs_start_tag)
+    aend = main_tex_text.find(abs_end_tag)
+    if astart == -1 or aend == -1 or aend <= astart:
+        raise ValueError("Ambiente '\\begin{abstract}...\\end{abstract}' nao encontrado em paper/main.tex.")
+    raw_abstract = main_tex_text[astart + len(abs_start_tag) : aend].strip()
+    return raw_title, raw_abstract
+
+
+def extract_arxiv_submit_abstract(submit_fields_text: str) -> str:
+    """Extract the expanded Abstract body from artifacts/arxiv_submit_fields.txt."""
+    lines = submit_fields_text.splitlines()
+    for idx, line in enumerate(lines):
+        if line.startswith("Abstract"):
+            body_lines = [ln.strip() for ln in lines[idx + 1 :] if ln.strip()]
+            return " ".join(body_lines)
+    raise ValueError("Secao 'Abstract' nao encontrada em artifacts/arxiv_submit_fields.txt.")
+
+
+def render_arxiv_submit_fields(
+    main_tex_text: str,
+    specs: Sequence[GeneratedMacroSpec],
+) -> tuple[str, str]:
+    """Generate copy-pasteable arXiv submission metadata file with expanded Abstract <= 1920 chars."""
+    macro_map: dict[str, str] = {s.name: s.value for s in specs}
+    raw_title, raw_abstract = extract_tex_title_and_abstract(main_tex_text)
+    clean_title = expand_tex_to_arxiv_plain_text(raw_title, macro_map)
+    expanded_abstract = expand_tex_to_arxiv_plain_text(raw_abstract, macro_map)
+
+    if "\\FThree" in expanded_abstract or "\\FThree" in clean_title:
+        raise ValueError("Macro '\\FThree' nao expandida detectada nos campos arXiv.")
+    if len(expanded_abstract) > _ARXIV_ABSTRACT_MAX_CHARS:
+        raise ValueError(
+            f"Abstract expandido excede o limite do arXiv ({len(expanded_abstract)} > {_ARXIV_ABSTRACT_MAX_CHARS} chars)."
+        )
+
+    lines: list[str] = [
+        "================================================================================",
+        "arXiv.org Web Submission Fields (https://arxiv.org/submit) — F3-Firewall v1.0.0",
+        "Auto-generated deterministically by scripts/generate_paper_macros.py",
+        "================================================================================",
+        "",
+        "Title:",
+        clean_title,
+        "",
+        "Authors:",
+        _AUTHOR_FULL_NAME,
+        "",
+        "Primary Category:",
+        "cs.CR (Cross-list: cs.AI, cs.SE)",
+        "",
+        "Comments:",
+        (
+            "14 pages, 4 tables. Open-core Python 3.14 stdlib-only reference implementation, "
+            "33 unit/IPC tests, and 1:1 reproducible evaluation pipeline at "
+            "https://github.com/henrique-polybee/F3-Firewall "
+            "(run `python -W error scripts/reproduce_all.py`). "
+            f"Zenodo Version DOI: {_ZENODO_VERSION_DOI} "
+            f"(Concept DOI: {_ZENODO_CONCEPT_DOI})."
+        ),
+        "",
+        "Report-no:",
+        "Polybee-TR-2027-H5-01",
+        "",
+        "DOI:",
+        _ZENODO_VERSION_DOI,
+        "",
+        "ACM-class:",
+        "D.4.6; I.2.11; K.6.5",
+        "",
+        f"Abstract ({len(expanded_abstract)} / {_ARXIV_ABSTRACT_MAX_CHARS} chars):",
+        expanded_abstract,
+        "",
+    ]
+    return "\n".join(lines), expanded_abstract
+
+
 def generate_paper_tex_artifacts(
     *,
     eval_json_path: Path = _EVAL_JSON_PATH,
     contract_json_path: Path = _CONTRACT_JSON_PATH,
+    main_tex_path: Path = _MAIN_TEX_PATH,
     bib_path: Path = _BIB_PATH,
     metrics_tex_path: Path = _METRICS_TEX_PATH,
     tables_tex_path: Path = _TABLES_TEX_PATH,
     bbl_path: Path = _BBL_PATH,
     relatorio_ptbr_path: Path = _RELATORIO_PTBR_PATH,
+    arxiv_submit_fields_path: Path = _ARXIV_SUBMIT_FIELDS_PATH,
 ) -> int:
-    """Load JSON & BibTeX artifacts and emit metrics, tables, main.bbl, and PT-BR report."""
+    """Load JSON, main.tex & BibTeX artifacts and emit metrics, tables, main.bbl, PT-BR report, and arXiv fields."""
     if not eval_json_path.is_file():
         raise FileNotFoundError(f"Artefato ausente: {eval_json_path}")
     if not contract_json_path.is_file():
         raise FileNotFoundError(f"Contrato ausente: {contract_json_path}")
+    if not main_tex_path.is_file():
+        raise FileNotFoundError(f"Manuscrito ausente: {main_tex_path}")
     if not bib_path.is_file():
         raise FileNotFoundError(f"Bibliografia ausente: {bib_path}")
 
     eval_data: dict[str, Any] = json.loads(eval_json_path.read_text(encoding="utf-8"))
     contract_data: dict[str, Any] = json.loads(contract_json_path.read_text(encoding="utf-8"))
+    main_tex_text: str = main_tex_path.read_text(encoding="utf-8")
     bib_text: str = bib_path.read_text(encoding="utf-8")
 
     specs = build_metrics_specs(eval_data, contract_data)
     bbl_content = render_main_bbl(bib_text)
     relatorio_content = render_relatorio_tecnico_ptbr(eval_data, contract_data)
+    arxiv_fields_content, expanded_abstract = render_arxiv_submit_fields(main_tex_text, specs)
 
-    for target in (metrics_tex_path, tables_tex_path, bbl_path, relatorio_ptbr_path):
+    for target in (
+        metrics_tex_path,
+        tables_tex_path,
+        bbl_path,
+        relatorio_ptbr_path,
+        arxiv_submit_fields_path,
+    ):
         target.parent.mkdir(parents=True, exist_ok=True)
 
     metrics_tex_path.write_text(render_metrics_tex(specs), encoding="utf-8")
     tables_tex_path.write_text(render_tables_tex(), encoding="utf-8")
     bbl_path.write_text(bbl_content, encoding="utf-8")
     relatorio_ptbr_path.write_text(relatorio_content, encoding="utf-8")
+    arxiv_submit_fields_path.write_text(arxiv_fields_content, encoding="utf-8")
 
     bib_count = len(parse_bibtex_entries(bib_text))
     print(
@@ -1142,7 +1349,9 @@ def generate_paper_tex_artifacts(
         f"{metrics_tex_path.relative_to(_REPO_ROOT).as_posix()} ({len(specs)} macros) | "
         f"{tables_tex_path.relative_to(_REPO_ROOT).as_posix()} (4 booktabs tables) | "
         f"{bbl_path.relative_to(_REPO_ROOT).as_posix()} ({bib_count} bibitems) | "
-        f"{relatorio_ptbr_path.relative_to(_REPO_ROOT).as_posix()} (PT-BR 1:1 reconciled)"
+        f"{relatorio_ptbr_path.relative_to(_REPO_ROOT).as_posix()} (PT-BR 1:1 reconciled) | "
+        f"{arxiv_submit_fields_path.relative_to(_REPO_ROOT).as_posix()} "
+        f"(abstract={len(expanded_abstract)}/{_ARXIV_ABSTRACT_MAX_CHARS} chars)"
     )
     return 0
 
