@@ -2,10 +2,11 @@
 
 [![F3-Firewall CI](https://github.com/henrique-polybee/F3-Firewall/actions/workflows/ci.yml/badge.svg)](https://github.com/henrique-polybee/F3-Firewall/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24844956.svg)](https://doi.org/10.5281/zenodo.24844956)
+[![Preprint PDF](https://img.shields.io/badge/Preprint-PDF%20(v1.0.0%20%5Bcs.CR%5D)-B31B1B.svg)](paper/Polybee_F3_Firewall_v1_0_arXiv_Preprint.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.14+](https://img.shields.io/badge/Python-3.14%2B%20stdlib--only-brightgreen.svg)](pyproject.toml)
 
-**Acesso Rápido:** [Preprint Científico arXiv (`paper/main.tex`)](paper/main.tex) | [Relatório Técnico Executivo PT-BR (`paper/relatorio_tecnico_ptbr.md`)](paper/relatorio_tecnico_ptbr.md) | [Dossiê Regulatório LGPD/ANPD/CNJ (`artifacts/regulatory_dossier_v1.md`)](artifacts/regulatory_dossier_v1.md) | [Política de Segurança (`SECURITY.md`)](SECURITY.md)
+**Acesso Rápido:** [Preprint Científico em PDF (`paper/Polybee_F3_Firewall_v1_0_arXiv_Preprint.pdf`)](paper/Polybee_F3_Firewall_v1_0_arXiv_Preprint.pdf) | [Fonte LaTeX arXiv (`paper/main.tex`)](paper/main.tex) | [Relatório Técnico Executivo PT-BR (`paper/relatorio_tecnico_ptbr.md`)](paper/relatorio_tecnico_ptbr.md) | [Dossiê Regulatório LGPD/ANPD/CNJ (`artifacts/regulatory_dossier_v1.md`)](artifacts/regulatory_dossier_v1.md) | [Política de Segurança (`SECURITY.md`)](SECURITY.md)
 
 **Repositório Oficial:** [https://github.com/henrique-polybee/F3-Firewall](https://github.com/henrique-polybee/F3-Firewall) | **DOI (Zenodo v1.0.0):** [10.5281/zenodo.24844956](https://doi.org/10.5281/zenodo.24844956) (Concept DOI: [10.5281/zenodo.24844955](https://doi.org/10.5281/zenodo.24844955)) | **Autoria:** Henrique Oliveira ([ORCID 0009-0004-2730-292X](https://orcid.org/0009-0004-2730-292X) — Polybee AI Research, [https://polybee.ai](https://polybee.ai))
 
@@ -90,8 +91,9 @@ python -W error scripts/run_paper_evaluation.py
 - [`artifacts/paper_evaluation_v1.json`](artifacts/paper_evaluation_v1.json) — Resultados consolidados em JSON canônico dos 3 experimentos finais + casos residuais documentados individualmente + resumo do dossiê regulatório.
 - [`artifacts/paper_tables_v1.md`](artifacts/paper_tables_v1.md) — Tabelas científicas prontas em Markdown para inspeção rápida.
 - [`artifacts/regulatory_dossier_v1.md`](artifacts/regulatory_dossier_v1.md) — Dossiê Regulatório probatório v1.0.0 (LGPD Art. 20 / ANPD Res. 30/2025 / CNJ Res. 615/2025).
-- [`artifacts/arxiv_submission_f3_firewall_v1.tar.gz`](artifacts/arxiv_submission_f3_firewall_v1.tar.gz) — Pacote LaTeX autocontido pronto para upload no arXiv (`main.tex` com `\pdfoutput=1`, `main.bbl`, `generated_metrics.tex`, `generated_tables.tex`).
-- [`paper/main.tex`](paper/main.tex) & [`paper/references.bib`](paper/references.bib) — Preprint científico completo para arXiv (`cs.CR` / `cs.AI`), reconciliado 1:1 com o JSON empírico via macros determinísticas.
+- [`paper/Polybee_F3_Firewall_v1_0_arXiv_Preprint.pdf`](paper/Polybee_F3_Firewall_v1_0_arXiv_Preprint.pdf) — Preprint científico compilado em PDF (14 páginas, 3 figuras vetoriais, 5 tabelas, padrão editorial Polybee AI Research), pronto para publicação em `polybee.ai` e distribuição aberta.
+- [`artifacts/arxiv_submission_f3_firewall_v1.tar.gz`](artifacts/arxiv_submission_f3_firewall_v1.tar.gz) — Pacote LaTeX autocontido pronto para upload no arXiv (`main.tex`, `main.bbl`, `generated_metrics.tex`, `generated_tables.tex` e figuras vetoriais `fig1`–`fig3.pdf`).
+- [`paper/main.tex`](paper/main.tex) & [`paper/references.bib`](paper/references.bib) — Código-fonte LaTeX do preprint científico para arXiv (`cs.CR` / `cs.AI` / `cs.SE`), reconciliado 1:1 com o JSON empírico via macros determinísticas.
 - [`paper/relatorio_tecnico_ptbr.md`](paper/relatorio_tecnico_ptbr.md) — Relatório técnico executivo em Português Brasileiro (Polybee AI Research / fomento FAPESP PIPE / EMBRAPII / REDATA).
 
 ## Licença e Citação

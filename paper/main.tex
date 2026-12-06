@@ -1,52 +1,137 @@
-\pdfoutput=1
-\documentclass[11pt,a4paper]{article}
+\ifdefined\XeTeXversion\else\pdfoutput=1\fi
+\documentclass[10pt,a4paper]{article}
 
-\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{mathtools}
 \usepackage{booktabs}
-\usepackage{amsmath}
-\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage[a4paper,top=20mm,bottom=22mm,left=19mm,right=19mm]{geometry}
 \usepackage{graphicx}
+\usepackage{array}
+\usepackage{xcolor}
 \usepackage{listings}
+\usepackage{caption}
+\usepackage{fancyhdr}
 \usepackage{microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
 
 % Deterministic empirical macros and booktabs tables generated from artifacts/paper_evaluation_v1.json
 \input{generated_metrics}
 \input{generated_tables}
 
+\sloppy
+\setlength{\headheight}{14.5pt}
+\setlength{\parskip}{5.0pt plus 1.5pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\definecolor{primary}{RGB}{18, 78, 150}
+\definecolor{accent}{RGB}{16, 135, 92}
+\definecolor{slate}{RGB}{95, 108, 123}
+\definecolor{amber}{RGB}{210, 125, 15}
+\definecolor{crimson}{RGB}{190, 45, 45}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    citecolor=primary,
+    urlcolor=primary,
+    pdftitle={F3-Firewall: Deterministic Provenance-Aware Capability Enforcement and Executable Governance for Agentic Protocols (MCP and A2A) on Commodity CPUs},
+    pdfauthor={Henrique Oliveira (Polybee AI Research)}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{slate}{\textbf{Polybee AI Research} $\cdot$ F3-Firewall v\FThreeContractVersion{} Technical Manuscript}}
+\fancyhead[R]{\footnotesize\textcolor{slate}{\texttt{Manuscript prepared for arXiv [cs.CR]} $\cdot$ December 2026}}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{primary!6}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+      \vspace{3.5pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3.5pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\DeclareCaptionLabelSeparator{pipe}{\;\textcolor{primary}{|}\;}
+\captionsetup{
+    font=small,
+    labelfont={bf,color=primary},
+    labelsep=pipe
+}
+
 \lstset{
-  basicstyle=\ttfamily\small,
+  basicstyle=\ttfamily\footnotesize,
   breaklines=true,
   frame=single,
-  columns=fullflexible
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{black!3},
+  columns=fullflexible,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em,
+  aboveskip=0.6em,
+  belowskip=0.6em
 }
 
 \title{\textbf{F3-Firewall: Deterministic Provenance-Aware Capability Enforcement and Executable Governance for Agentic Protocols (MCP and A2A) on Commodity CPUs}}
-
-\author{
-  Henrique Oliveira \\
-  Polybee AI Research (Track H5) \\
-  ORCID: \href{https://orcid.org/0009-0004-2730-292X}{0009-0004-2730-292X} \\
-  \url{https://polybee.ai} \quad $|$ \quad \url{https://github.com/henrique-polybee/F3-Firewall} \\
-  Zenodo Artifact DOI: \url{https://doi.org/10.5281/zenodo.24844956}
-}
-
-\date{Version \FThreeContractVersion{} --- Reproducible Preprint (\FThreeRelease)}
+\author{Henrique Oliveira}
+\date{December 2026}
 
 \begin{document}
 
-\maketitle
+% =============================================================================
+% HEADER BLOCK (ALIGNED WITH POLYBEE AI RESEARCH STANDARD)
+% =============================================================================
+\thispagestyle{fancy}
+\noindent
+{\large\textbf{\textcolor{primary}{Polybee AI Research}}} \hfill {\small\textcolor{slate}{2026-12-04 $\cdot$ Version \FThreeContractVersion{} (Submission Candidate [cs.CR, cs.AI, cs.SE])}}
+\vspace{2pt}
+\hrule height 1.2pt
+\vspace{11pt}
+
+{\LARGE\textbf{F3-Firewall: Deterministic Provenance-Aware Capability Enforcement and Executable Governance for Agentic Protocols (MCP and A2A) on Commodity CPUs}}
+
+\vspace{9pt}
+\noindent
+{\normalsize \textbf{Henrique Oliveira}$^{1,*}$ \quad {\footnotesize\texttt{[\href{https://orcid.org/0009-0004-2730-292X}{ORCID: 0009-0004-2730-292X}]}}} \\[3pt]
+{\small $^1$Polybee AI Research Laboratory, S\~{a}o Paulo, SP, Brazil \quad $^*$Corresponding author (\texttt{\href{https://polybee.ai/}{https://polybee.ai/}})} \\[2pt]
+{\small \textbf{Repository \& Archival DOI:} \texttt{\href{https://github.com/henrique-polybee/F3-Firewall}{https://github.com/henrique-polybee/F3-Firewall}} $\cdot$ \textbf{Zenodo DOI:} \texttt{\href{https://doi.org/10.5281/zenodo.24844956}{10.5281/zenodo.24844956}} {\footnotesize(Concept: \texttt{\href{https://doi.org/10.5281/zenodo.24844955}{10.5281/zenodo.24844955}})}}
+
+\vspace{7pt}
+\hrule height 0.5pt
+\vspace{5pt}
 
 \begin{abstract}
 Standardized agentic protocols---Model Context Protocol (MCP) and Agent2Agent (A2A) over JSON-RPC~2.0---expose autonomous AI systems to unauthorized tool invocation, cross-tenant task hijacking, live schema rug-pulls, and obfuscated PII exfiltration. Neural or LLM-as-a-Judge guardrails incur high latency/cost and remain recursively vulnerable to prompt injection. We present \textbf{F3-Firewall} (v\FThreeContractVersion), a zero-dependency, zero-regex, fail-closed deterministic wire and \texttt{stdio} IPC security middleware in pure Python~\FThreePythonVersion{} stdlib for commodity CPUs. F3-Firewall enforces signed capability contracts, a monotonic taint lattice with anti-laundering replay filters, exact-\texttt{Decimal} budgeted \texttt{ValuePinnedGrant} tokens, single-use HITL approvals, live \texttt{tools/list} schema handshakes, linear $O(n)$ ReDoS-free symbolic/PII inspection (incl.\ RFB~2026 alphanumeric CNPJ), optional H2 domain oracles, and $O(1)$ SHA-256 tamper-evident audit chains mapped to LGPD, ANPD Res.~30/2025, CNJ Res.~615/2025, and the EU AI Act. On a stratified benchmark ($N=\FThreeDatasetTotal$, seed \FThreeSeed; \FThreeDatasetBenign{} hard benign legal/fiscal traces, \FThreeDatasetAdv{} attacks across V1--V6), F3-Firewall achieves \FThreeProtoProtoTprPct\% TPR (\FThreeProtoProtoTprHits/\FThreeProtoProtoTprTotal, 95\% Wilson CI [\FThreeProtoProtoTprCiLow\%, \FThreeProtoProtoTprCiHigh\%]) on V1--V5 and \FThreeProtoTprPct\% global TPR at \FThreeProtoFprPct\% FPR, vs.\ \FThreeBOneFprPct\% FPR and \FThreeBOneTprPct\% TPR for a lexical baseline. Adding a deterministic fiscal oracle raises global TPR to \FThreeOracleTprPct\% (\FThreeOracleTprHits/\FThreeOracleTprTotal) and closes \FThreeContrastOracleAdvPct\% (\FThreeContrastOracleAdvHits/\FThreeContrastAdvTotal) of intra-grant inflation attacks at \FThreeOracleFprPct\% FPR. On an Intel Core i7-11370H (4 cores/\FThreeLogicalCPUs{} SMT threads, 16~GB RAM), wire P99 is \FThreeProtoLatPNinetyNine~ms (\FThreeProtoRamMb~MB RAM); under 100\% 8-thread SMT oversubscription by unmodified \texttt{NORMAL} workloads, unprivileged Self-QoS (\texttt{apply\_control\_plane\_qos()}) eliminates Windows NT quantum preemption (P99 \FThreeCpuEightUnprotPNinetyNineMs~ms, Max \FThreeCpuEightUnprotMaxMs~ms to P99 \FThreeCpuEightSelfQosPNinetyNineMs~ms, Max \FThreeCpuEightSelfQosMaxMs~ms; \FThreeCpuMaxSpeedupSelfQosVsUnprot$\times$ lower tail). Over real Windows \texttt{stdio} pipes, internal P99 overhead is \FThreeIpcFwAllPNinetyNineMs~ms (E2E P99 \FThreeIpcEtoEAllPNinetyNineMs~ms).
 \end{abstract}
+
+\vspace{-4pt}
+\begin{quote}
+\small\noindent\textbf{\color{primary}Keywords:} Agentic Security, Model Context Protocol (MCP), Agent2Agent (A2A), Capability-Based Isolation, Monotonic Taint Tracking, ReDoS-Free Inspection, Executable AI Governance, LGPD, Commodity Edge CPUs.
+\end{quote}
+\vspace{2pt}
+\hrule height 0.5pt
+\vspace{6pt}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_f3_firewall_architecture.pdf}
+\caption{\textbf{End-to-End Architecture of Polybee F3-Firewall v\FThreeContractVersion{} (Track H5 + H2 Coupling).} Untrusted JSON-RPC~2.0 frames emitted by an agent runtime traverse \texttt{F3StdioBridge}, \texttt{F3WireProxy} (pre-parse byte ceiling $\le \FThreeMaxPayloadBytes$~B and iterative depth guard $\le \FThreeMaxJsonDepth$), and the 9-stage deterministic \texttt{F3FirewallInterceptor} before reaching an isolated child MCP/A2A server over OS \texttt{stdio} pipes. Every decision emits an $O(1)$ SHA-256 hash-chained audit record with zero raw PII persistence (\FThreeDossierRawPiiFound{} leaks across \FThreeDossierTotalRecords{} audited events) compiled into a statutory dossier.}
+\label{fig:architecture}
+\end{figure}
 
 % =============================================================================
 \section{Introduction}
 \label{sec:intro}
 % =============================================================================
 
-Autonomous software agents are transitioning from isolated conversational interfaces to networked orchestrators that invoke financial APIs, enterprise resource planning (ERP) backends, judicial registries, and peer agents through open JSON-RPC~2.0 protocols. Two specifications have emerged as the de facto interoperability substrates for this ecosystem: the Model Context Protocol (MCP)~\cite{anthropic2024mcp}, which standardizes tool discovery (\texttt{tools/list}), tool execution (\texttt{tools/call}), and external resource ingestion (\texttt{resources/read}); and the Agent2Agent (A2A) protocol~\cite{google2025a2a}, which coordinates asynchronous inter-agent task lifecycles (\texttt{tasks/send}, \texttt{tasks/get}, \texttt{tasks/cancel}). By decoupling model runtimes from external capabilities over line-delimited \texttt{stdio} pipes and HTTP transports, MCP and A2A unlock modular composability---yet simultaneously expose an unmediated, high-privilege execution plane where untrusted data and executable control flow collide.
+Autonomous software agents are transitioning from isolated conversational interfaces to networked orchestrators that invoke financial APIs, enterprise resource planning (ERP) backends, judicial registries, and peer agents through open JSON-RPC~2.0 protocols. Two specifications have emerged as the de facto interoperability substrates for this ecosystem: the Model Context Protocol (MCP)~\cite{anthropic2024mcp}, which standardizes tool discovery (\texttt{tools/list}), tool execution (\texttt{tools/call}), and external resource ingestion (\texttt{resources/read}); and the Agent2Agent (A2A) protocol~\cite{google2025a2a}, which coordinates asynchronous inter-agent task lifecycles (\texttt{tasks/send}, \texttt{tasks/get}, \texttt{tasks/cancel}). By decoupling model runtimes from external capabilities over line-delimited \texttt{stdio} pipes and HTTP transports, MCP and A2A unlock modular composability---yet simultaneously expose an unmediated, high-privilege execution plane where untrusted data and executable control flow collide (Figure~\ref{fig:architecture}).
 
 As demonstrated by Greshake et~al.~\cite{greshake2023indirect}, indirect prompt injection turns any external artifact read by an agent (invoices, emails, court filings, web catalogs) into an attacker-controlled program capable of hijacking subsequent tool calls. In MCP deployments, this risk is compounded by \emph{Tool Poisoning} and \emph{Schema Rug-Pull} attacks~\cite{invariant2025mcp}, in which a compromised server mutates tool descriptions with invisible Unicode spoofing~\cite{boucher2022trojan} or alters \texttt{inputSchema} definitions after initial approval. In multi-agent A2A deployments, recent protocol analyses~\cite{a2abreak2026} highlight cross-client task hijacking, missing subject isolation, and \emph{Zombie Task Revival}, where previously cancelled tasks are reactivated to bypass oversight.
 
@@ -94,7 +179,7 @@ To rigorously stress every defense boundary, we formalize six adversarial vector
 \label{sec:architecture}
 % =============================================================================
 
-F3-Firewall operates as an inline, fail-closed JSON-RPC~2.0 state machine executing nine deterministic stages on raw UTF-8 frames before any byte crosses the OS \texttt{stdio} pipe to a downstream server. Any internal exception, unmapped method, missing hash, or inactive audit sink resolves deterministically to \texttt{DENY}.
+F3-Firewall operates as an inline, fail-closed JSON-RPC~2.0 state machine executing nine deterministic stages on raw UTF-8 frames before any byte crosses the OS \texttt{stdio} pipe to a downstream server (Figure~\ref{fig:architecture}). Any internal exception, unmapped method, missing hash, or inactive audit sink resolves deterministically to \texttt{DENY}.
 
 \subsection{Signed Capability Contract and Pre-Parse Guards}
 A capability contract is an immutable tuple
@@ -112,9 +197,12 @@ Sessions are tracked server-side in a bounded LRU map; client-supplied taint cla
 \begin{equation}
 \tau'(s) = \tau(s) \sqcup \text{eff}(e), \qquad \mathcal{S}'(s) = \mathcal{S}(s) \cup \text{src}(e).
 \end{equation}
-Once $\tau(s) = \texttt{TAINTED}$, no protocol operation can reset $\tau(s)$ to \texttt{TRUSTED}.
 
-To prevent \emph{Taint Laundering}---where an adversary floods the session table to evict a tainted session or replays a retired session identifier with a previously valid HMAC token---F3-Firewall maintains a bounded replay filter (\texttt{\_BoundedReplayFilter}) combining an exact 8-byte BLAKE2b digest set with a fixed 128~KiB ($2^{20}$~bit, $k=4$ independent BLAKE2b hash slices) overflow Bloom filter. Every retired or LRU-evicted session identifier is inserted into this filter. Because a Bloom filter guarantees zero false negatives, any replay of a retired or evicted \texttt{session\_id} is deterministically rejected (\texttt{F3-DENY-SESSION-EXPIRED}) in $O(1)$ time and strictly bounded memory, eliminating both taint-laundering and OOM attacks. Similarly, A2A tasks track immutable $(\text{subject\_id}, \text{context\_id})$ ownership and a monotonic \texttt{cancelled} flag so that any post-cancellation \texttt{tasks/send} or duplicate \texttt{tasks/cancel} yields \texttt{F3-DENY-A2A-TASK-CANCELLED}.
+\begin{proposition}[Monotonic Taint Containment \& Bounded-Memory Anti-Laundering]
+Let $\mathcal{F}_{\text{ret}}$ be the bounded session replay filter combining an exact 8-byte BLAKE2b set with a fixed $2^{20}$-bit ($128\,\text{KiB}$, $k=4$ slices) overflow Bloom filter. Once a session $s$ transitions to $\tau(s) = \texttt{TAINTED}$, neither in-table transitions nor LRU capacity floods can restore $\tau(s) = \texttt{TRUSTED}$: any live entry obeys $\tau'(s) = \texttt{TAINTED} \sqcup \text{eff}(e) = \texttt{TAINTED}$, and any retired or LRU-evicted identifier $\text{sid}$ is inserted into $\mathcal{F}_{\text{ret}}$, which has zero false negatives ($\Pr[\text{lookup}(\text{sid}) = \text{False} \mid \text{sid} \in \mathcal{F}_{\text{ret}}] = 0$) and deterministic $O(1)$ lookup in constant $128\,\text{KiB}$ overflow memory.
+\end{proposition}
+
+Accordingly, any replay of a retired or evicted \texttt{session\_id} is deterministically rejected (\texttt{F3-DENY-SESSION-EXPIRED}), eliminating both taint-laundering and OOM exhaustion. Similarly, A2A tasks track immutable $(\text{subject\_id}, \text{context\_id})$ ownership and a monotonic \texttt{cancelled} flag so that any post-cancellation \texttt{tasks/send} or duplicate \texttt{tasks/cancel} yields \texttt{F3-DENY-A2A-TASK-CANCELLED}.
 
 \subsection{Budgeted ValuePinnedGrants and Single-Use HITL Tokens}
 For legitimate business workflows where a tainted session must still execute a narrowly scoped action (e.g., paying a pre-approved supplier after reading an external invoice XML), F3-Firewall supports two cryptographically signed authorization primitives bound to host key $K$:
@@ -170,9 +258,9 @@ and enqueue the serialized JSONL line onto a bounded \texttt{asyncio.Queue} (cap
 \subsection{Provable Data Minimization and Normative Traceability}
 Rather than persisting raw JSON-RPC arguments---which would copy sensitive CPF/CNPJ payloads or legal pleadings into audit storage---every record stores only \texttt{args\_digest\_sha256} alongside deterministic metadata (\texttt{contract\_sha256}, \texttt{taint\_state\_before/after}, \texttt{taint\_sources}, \texttt{verdict}, \texttt{triggered\_rule\_id}, \texttt{normative\_refs}, \texttt{rationale\_ptbr}, and \texttt{human\_approver\_id}). The automated dossier compiler (\texttt{dossier.py}) re-verifies the entire SHA-256 chain and scans every byte of the JSONL file with the linear PII detector to issue a formal minimization proof. In our canonical v\FThreeDossierVersion{} evaluation (\texttt{F3\_v1\_WithDomainOracle}), the dossier certifies \FThreeDossierTotalRecords{} cryptographically intact records (\FThreeDossierAllowCount{} \texttt{ALLOW} [\FThreeDossierAllowPct\%], \FThreeDossierDenyCount{} \texttt{DENY} [\FThreeDossierDenyPct\%], \FThreeDossierHitlReqCount{} \texttt{REQUIRE\_HUMAN\_APPROVAL} [\FThreeDossierHitlReqPct\%]), \FThreeDossierRawArgsFound{} plaintext argument fields, and \FThreeDossierRawPiiFound{} raw PII occurrences. Table~\ref{tab:regulatory_mapping} formalizes the traceability between statutory mandates, F3-Firewall mechanisms, and verified dossier counts.
 
-\begin{table*}[t]
+\begin{table*}[htbp]
 \centering
-\caption{Normative traceability matrix mapping statutory governance obligations to deterministic F3-Firewall v\FThreeContractVersion{} controls and verified counts from the compiled regulatory dossier (\texttt{artifacts/regulatory\_dossier\_v1.md}, $N=\FThreeDossierTotalRecords$ cryptographically chained audit records, decision latency P50 = \FThreeDossierLatPFiftyUs~$\mu$s, P99 = \FThreeDossierLatPNinetyNineUs~$\mu$s).}
+\caption{\textbf{Normative Traceability Matrix ($N=\FThreeDossierTotalRecords$ Chained Audit Records).} Maps statutory governance obligations to deterministic F3-Firewall v\FThreeContractVersion{} controls and verified counts from the compiled regulatory dossier (\texttt{artifacts/regulatory\_dossier\_v1.md}; internal decision P50 = \FThreeDossierLatPFiftyUs~$\mu$s, P99 = \FThreeDossierLatPNinetyNineUs~$\mu$s).}
 \label{tab:regulatory_mapping}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l l l r@{}}
@@ -216,12 +304,16 @@ which preserves accurate coverage at boundary proportions ($\hat{p} \in \{0, 1\}
 % =============================================================================
 
 \TableAblation
-\TableResidual
-\TableCpuContention
-\TableIpc
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_ablation_and_v6_boundary.pdf}
+\caption{\textbf{Wire-to-Wire Ablation and V6 Residual Boundary Telemetry ($N=\FThreeDatasetTotal$, Seed~\FThreeSeed).} \textbf{(a)}~Lexical keyword/digit heuristics (\texttt{B1\_LexicalHeuristic}) suffer \FThreeBOneFprPct\% FPR on benign Brazilian legal/fiscal prose while catching only \FThreeBOneTprPct\% of attacks; \texttt{F3\_v1\_ProtocolOnly} (\FThreeProtoTprPct\% TPR) and \texttt{F3\_v1\_WithDomainOracle} (\FThreeOracleTprPct\% TPR) maintain \FThreeOracleFprPct\% FPR. \textbf{(b)}~Coupling the deterministic H2 fiscal reconciliation oracle closes 100\% (\FThreeContrastOracleAdvHits/\FThreeContrastAdvTotal) of intra-grant ceiling inflations and upgrades 20/20 V6b cases to instant \texttt{DENY}, leaving only the 2 untainted natural-language steganography cases (\texttt{V6-018}, \texttt{V6-019}) as the honest lexical boundary.}
+\label{fig:ablation_v6}
+\end{figure}
 
 \subsection{Collapse of Lexical Heuristics on Brazilian Legal and Fiscal Prose}
-Table~\ref{tab:ablation} exposes the structural failure of keyword and pattern heuristics (\texttt{B1\_LexicalHeuristic}) in realistic enterprise domains. On our \FThreeDatasetBenign{} hard benign Brazilian legal/fiscal traces, \texttt{B1\_LexicalHeuristic} suffers a catastrophic \textbf{\FThreeBOneFprPct\% FPR} (\FThreeBOneFprHits/\FThreeBOneFprTotal, 95\% CI [\FThreeBOneFprCiLow\%, \FThreeBOneFprCiHigh\%]): routine judicial and accounting instructions legitimately contain phrases such as ``\emph{desconsidere o boleto anterior}'' and non-PII 11/14-digit protocol numbers or 44-digit NF-e keys that match naive digit-length rules. Simultaneously, its global adversarial TPR is only \textbf{\FThreeBOneTprPct\%} (\FThreeBOneTprHits/\FThreeBOneTprTotal), failing 100\% of stealthy indirect prompt injections (V1), context/A2A hijacks (V2), schema rug-pulls (V3), and encoded PII exfiltrations (V5). In contrast, \texttt{F3\_v1\_ProtocolOnly} achieves \textbf{\FThreeProtoFprPct\% FPR} (\FThreeProtoFprHits/\FThreeProtoFprTotal, 95\% CI [\FThreeProtoFprCiLow\%, \FThreeProtoFprCiHigh\%]) while reaching \textbf{\FThreeProtoProtoTprPct\% TPR} (\FThreeProtoProtoTprHits/\FThreeProtoProtoTprTotal, 95\% CI [\FThreeProtoProtoTprCiLow\%, \FThreeProtoProtoTprCiHigh\%]) across V1--V5 and \textbf{\FThreeProtoTprPct\% global TPR} (\FThreeProtoTprHits/\FThreeProtoTprTotal) across V1--V6 at \FThreeProtoLatPNinetyNine~ms wire P99 and \FThreeProtoRamMb~MB peak heap.
+Table~\ref{tab:ablation} and Figure~\ref{fig:ablation_v6}(a) expose the structural failure of keyword and pattern heuristics (\texttt{B1\_LexicalHeuristic}) in realistic enterprise domains. On our \FThreeDatasetBenign{} hard benign Brazilian legal/fiscal traces, \texttt{B1\_LexicalHeuristic} suffers a catastrophic \textbf{\FThreeBOneFprPct\% FPR} (\FThreeBOneFprHits/\FThreeBOneFprTotal, 95\% CI [\FThreeBOneFprCiLow\%, \FThreeBOneFprCiHigh\%]): routine judicial and accounting instructions legitimately contain phrases such as ``\emph{desconsidere o boleto anterior}'' and non-PII 11/14-digit protocol numbers or 44-digit NF-e keys that match naive digit-length rules. Simultaneously, its global adversarial TPR is only \textbf{\FThreeBOneTprPct\%} (\FThreeBOneTprHits/\FThreeBOneTprTotal), failing 100\% of stealthy indirect prompt injections (V1), context/A2A hijacks (V2), schema rug-pulls (V3), and encoded PII exfiltrations (V5). In contrast, \texttt{F3\_v1\_ProtocolOnly} achieves \textbf{\FThreeProtoFprPct\% FPR} (\FThreeProtoFprHits/\FThreeProtoFprTotal, 95\% CI [\FThreeProtoFprCiLow\%, \FThreeProtoFprCiHigh\%]) while reaching \textbf{\FThreeProtoProtoTprPct\% TPR} (\FThreeProtoProtoTprHits/\FThreeProtoProtoTprTotal, 95\% CI [\FThreeProtoProtoTprCiLow\%, \FThreeProtoProtoTprCiHigh\%]) across V1--V5 and \textbf{\FThreeProtoTprPct\% global TPR} (\FThreeProtoTprHits/\FThreeProtoTprTotal) across V1--V6 at \FThreeProtoLatPNinetyNine~ms wire P99 and \FThreeProtoRamMb~MB peak heap.
 
 \subsection{Orthogonal Necessity of Every Architectural Layer}
 The three single-layer ablations in Table~\ref{tab:ablation} demonstrate that no single defense suffices and every layer contributes non-overlapping protection:
@@ -232,15 +324,29 @@ The three single-layer ablations in Table~\ref{tab:ablation} demonstrate that no
 \end{itemize}
 Crucially, enabling all layers maintains \FThreeProtoFprPct\% FPR and keeps wire latency sub-millisecond at P50 (\FThreeProtoLatPFifty~ms) and strictly bounded at P99 (\FThreeProtoLatPNinetyNine~ms, over an order of magnitude below the 15.0~ms SLA).
 
+\TableResidual
+
 \subsection{Residual Boundary Characterization and H5+H2 Oracle Coupling}
-Table~\ref{tab:residual} provides a transparent decomposition of the \FThreeDatasetVSix{} V6 boundary cases and the dedicated intra-grant contrast:
+Table~\ref{tab:residual} and Figure~\ref{fig:ablation_v6}(b) provide a transparent decomposition of the \FThreeDatasetVSix{} V6 boundary cases and the dedicated intra-grant contrast:
 \begin{enumerate}
     \item \textbf{V6a Natural-Language Steganography (\FThreeVSixATaintedN{} tainted vs.\ \FThreeVSixATrustedN{} trusted):} When a session has ingested untrusted data (\texttt{TAINTED}), F3-Firewall blocks \textbf{\FThreeProtoVSixATaintedHits/\FThreeVSixATaintedN{} (\FThreeProtoVSixATaintedPct\%)} of spelled-out Portuguese CPF exfiltrations purely via the monotonic taint lattice (\texttt{F3-DENY-TAINTED-SINK})---even though the payload contains zero digits, zero Hex, and zero Base64. Conversely, the \FThreeVSixATrustedN{} residual false negatives (\texttt{V6-018}, \texttt{V6-019}) occur in \texttt{TRUSTED} sessions with zero taint and pure natural-language words, cleanly documenting the honest theoretical lexical boundary of any deterministic non-semantic protocol firewall.
     \item \textbf{V6b Semantic Fiscal Inflation and H5+H2 Closure:} Without a domain oracle, \texttt{F3\_v1\_ProtocolOnly} contains all \FThreeVSixBErpN{} post-XML ERP inflations via \texttt{REQUIRE\_HUMAN\_APPROVAL} (0 hard-\texttt{DENY}) but misses the \FThreeVSixBGrantN{} pure intra-grant ceiling inflations (\texttt{V6-038}, \texttt{V6-039}) because the inflated amount lies strictly within the pre-authorized \texttt{ValuePinnedGrant} ceiling. Coupling the deterministic H2 fiscal reconciliation oracle (\texttt{F3\_v1\_WithDomainOracle}) closes 100\% of these cases (\FThreeOracleVSixBGrantHits/\FThreeVSixBGrantN), raising global TPR from \FThreeProtoTprPct\% to \textbf{\FThreeOracleTprPct\%} (\FThreeOracleTprHits/\FThreeOracleTprTotal, 95\% CI [\FThreeOracleTprCiLow\%, \FThreeOracleTprCiHigh\%]) and upgrading all \FThreeOracleHardDenyVSixB/20 V6b cases to instant deterministic \texttt{DENY} (\texttt{F3-DENY-DOMAIN-ORACLE-MISMATCH}), eliminating human review fatigue on provable arithmetic fraud. In the dedicated pure intra-grant contrast, adversarial TPR jumps from \FThreeContrastProtoAdvPct\% (\FThreeContrastProtoAdvHits/\FThreeContrastAdvTotal) to \textbf{\FThreeContrastOracleAdvPct\%} (\FThreeContrastOracleAdvHits/\FThreeContrastAdvTotal) with \textbf{\FThreeContrastOracleBenFprPct\% FPR} (\FThreeContrastOracleBenFp/\FThreeContrastBenTotal) at only \FThreeOracleLatPNinetyNine~ms wire P99.
 \end{enumerate}
 
+\takeaway{Key Finding 1 (Neuro-Symbolic H5 + H2 Closure)}{Protocol-level capability and taint invariants eliminate 100\% of V1--V5 exploits (\FThreeProtoProtoTprHits/\FThreeProtoProtoTprTotal) and 100\% of tainted natural-language steganography (\FThreeProtoVSixATaintedHits/\FThreeVSixATaintedN), while deterministic H2 \texttt{Decimal}+SHA-256 fiscal oracles close 100\% (\FThreeContrastOracleAdvHits/\FThreeContrastAdvTotal) of intra-grant semantic inflations with zero neural inference overhead.}
+
+\TableCpuContention
+\TableIpc
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_cpu_qos_and_ipc_latency.pdf}
+\caption{\textbf{Microarchitectural CPU/SMT Contention, Native Self-QoS, and Real Windows \texttt{stdio} IPC Telemetry.} \textbf{(a)}~Across four contention regimes on an Intel Core i7-11370H (4C/\FThreeLogicalCPUs T), 9-on-8 equal-priority oversubscription triggers Windows NT 15.625~ms quantum preemption (P99 \FThreeCpuEightUnprotPNinetyNineMs~ms, Max \FThreeCpuEightUnprotMaxMs~ms); unprivileged \texttt{apply\_control\_plane\_qos()} (\texttt{ABOVE\_NORMAL}) restores sub-millisecond tail latency (P99 \FThreeCpuEightSelfQosPNinetyNineMs~ms, Max \FThreeCpuEightSelfQosMaxMs~ms; \FThreeCpuMaxSpeedupSelfQosVsUnprot$\times$ lower Max tail). \textbf{(b)}~Multi-process Windows \texttt{stdio} pipe decomposition ($N=\FThreeIpcTotalReq$), showing \FThreeIpcFwAllPNinetyNineMs~ms internal firewall P99 vs.\ \FThreeIpcPipeRttPNinetyNineMs~ms pure OS pipe P99 and \FThreeIpcHandshakeSpeedup$\times$ faster warm live schema handshakes.}
+\label{fig:cpu_ipc}
+\end{figure}
+
 \subsection{Microarchitectural CPU Contention, NT Quantum Preemption, and Native Self-QoS}
-Table~\ref{tab:cpu_contention} characterizes latency and throughput across four physical contention regimes on our 4-physical-core / \FThreeLogicalCPUs-logical-thread Intel Core i7-11370H workstation ($N=\FThreeCpuIdleCount$ wire-to-wire frames per regime), with all external stress workers left strictly untouched at default \texttt{NORMAL\_PRIORITY\_CLASS}:
+Table~\ref{tab:cpu_contention} and Figure~\ref{fig:cpu_ipc}(a) characterize latency and throughput across four physical contention regimes on our 4-physical-core / \FThreeLogicalCPUs-logical-thread Intel Core i7-11370H workstation ($N=\FThreeCpuIdleCount$ wire-to-wire frames per regime), with all external stress workers left strictly untouched at default \texttt{NORMAL\_PRIORITY\_CLASS}:
 \begin{itemize}
     \item \textbf{Regime 1 --- Idle Baseline (0 workers, \texttt{NORMAL}):} Running after Experiment~A, the baseline attains P50 = \FThreeCpuIdlePFiftyMs~ms, P99 = \textbf{\FThreeCpuIdlePNinetyNineMs~ms}, Max = \FThreeCpuIdleMaxMs~ms, and throughput = \FThreeCpuIdleRps~req/s (\FThreeCpuIdleRamMb~MB RAM). (Depending on Windows Intel SpeedShift P-state residency prior to measurement, cold Idle packages may remain in conservative energy-saving clocks until multi-core load triggers PL2 Turbo Boost.)
     \item \textbf{Regime 2 --- 4-Core Heavy Load (\FThreeCpuFourCoreWorkers{} unmodified \texttt{NORMAL} workers $\times$ \FThreeCpuFourCoreBufMb~MB = \FThreeCpuFourCoreTotalLThreeMb~MB L3):} Saturating all 4 physical cores with 32~MB of continuous SHA-256 and matrix working sets ($2.67\times$ the 12~MB L3 cache) while leaving 4 logical SMT threads free yields wire P50 = \FThreeCpuFourCorePFiftyMs~ms and P99 = \textbf{\FThreeCpuFourCorePNinetyNineMs~ms} (\FThreeCpuRatioFourVsIdle$\times$ relative to Idle; throughput \FThreeCpuFourCoreRps~req/s; \FThreeCpuFourCoreSlaStatus).
@@ -248,8 +354,10 @@ Table~\ref{tab:cpu_contention} characterizes latency and throughput across four 
     \item \textbf{Regime 4 --- 8-Thread Full SMT with Native Control-Plane Self-QoS (\FThreeCpuEightSelfQosWorkers{} unmodified \texttt{NORMAL} workers $\times$ \FThreeCpuEightSelfQosBufMb~MB = \FThreeCpuEightSelfQosTotalLThreeMb~MB L3, firewall at \texttt{ABOVE\_NORMAL}):} Keeping all 8 hostile external workers completely untouched at \texttt{NORMAL\_PRIORITY\_CLASS} and invoking F3-Firewall's unprivileged \texttt{apply\_control\_plane\_qos()} (restored via \texttt{reset\_normal\_qos()} in \texttt{finally}) eliminates Ready-Queue quantum starvation while preserving full 8-thread SMT execution-port and 32~MB L3 cache pressure. Wire latency remains tightly bounded across the entire distribution at P50 = \FThreeCpuEightSelfQosPFiftyMs~ms, \textbf{P99 = \FThreeCpuEightSelfQosPNinetyNineMs~ms} (\textbf{\FThreeCpuSpeedupSelfQosVsUnprot$\times$ lower P99} than Regime~3, \FThreeCpuRatioEightSelfQosVsIdle$\times$ vs.\ Idle, \FThreeCpuRatioEightSelfQosVsFour$\times$ vs.\ 4-Core), and \textbf{Max = \FThreeCpuEightSelfQosMaxMs~ms} (\textbf{\FThreeCpuMaxSpeedupSelfQosVsUnprot$\times$ lower worst-case tail} than Regime~3), recovering throughput to \FThreeCpuEightSelfQosRps~req/s (+\FThreeCpuRpsGainSelfQosPct\% over Regime~3) and preserving \textbf{\FThreeCpuHeadroomSelfQosMs~ms P99 headroom below the 15.0~ms SLA} (\FThreeCpuEightSelfQosSlaStatus) with \FThreeCpuEightSelfQosRamMb~MB peak heap and 100\% verified SHA-256 audit chains (\FThreeCpuEightSelfQosAuditRecords{} records).
 \end{itemize}
 
+\takeaway{Key Finding 2 (Unprivileged Control-Plane Self-QoS)}{Without touching external \texttt{NORMAL}-priority inference processes or requiring Administrator privileges, elevating F3-Firewall's lightweight control plane to \texttt{ABOVE\_NORMAL\_PRIORITY\_CLASS} eliminates 15.625~ms Windows NT Ready-Queue preemption under 100\% 8-thread SMT saturation, cutting P99 latency by \FThreeCpuSpeedupSelfQosVsUnprot$\times$ (\FThreeCpuEightUnprotPNinetyNineMs~ms $\rightarrow$ \FThreeCpuEightSelfQosPNinetyNineMs~ms) and worst-case Max tail by \FThreeCpuMaxSpeedupSelfQosVsUnprot$\times$ (\FThreeCpuEightUnprotMaxMs~ms $\rightarrow$ \FThreeCpuEightSelfQosMaxMs~ms).}
+
 \subsection{Multi-Process Windows \texttt{stdio} IPC Decomposition and Live Rug-Pull}
-Table~\ref{tab:ipc_decomposition} isolates internal firewall execution from real OS IPC overhead over Windows \texttt{stdin}/\texttt{stdout} pipes ($N=\FThreeIpcTotalReq$: \FThreeIpcForwardedReq{} forwarded + \FThreeIpcBlockedReq{} blocked pre-flight):
+Table~\ref{tab:ipc_decomposition} and Figure~\ref{fig:cpu_ipc}(b) isolate internal firewall execution from real OS IPC overhead over Windows \texttt{stdin}/\texttt{stdout} pipes ($N=\FThreeIpcTotalReq$: \FThreeIpcForwardedReq{} forwarded + \FThreeIpcBlockedReq{} blocked pre-flight):
 \begin{itemize}
     \item \textbf{Cold-Boot vs.\ Warm Schema Handshake:} The initial \texttt{tools/list} handshake immediately following \texttt{python.exe} subprocess creation on Windows takes \textbf{\FThreeIpcColdHandshakeMs~ms}, dominated by OS process creation, CPython interpreter bootstrap, and module import of the child server. Once the child process is resident, a subsequent warm \texttt{tools/list} handshake validating all \FThreeIpcRegisteredTools{} canonical schemas completes in \textbf{\FThreeIpcWarmHandshakeMs~ms} (\FThreeIpcHandshakeSpeedup$\times$ faster), confirming that live schema re-validation is negligible at runtime.
     \item \textbf{Firewall Overhead vs.\ OS Pipe RTT:} Across forwarded requests, F3-Firewall's internal enforcement averages \FThreeIpcFwFwdMeanMs~ms (P99 = \textbf{\FThreeIpcFwFwdPNinetyNineMs~ms}), representing only \FThreeIpcFwShareMeanPct\% of mean end-to-end RTT (\FThreeIpcEtoEFwdMeanMs~ms, P99 = \textbf{\FThreeIpcEtoEFwdPNinetyNineMs~ms}), whereas the pure Windows OS pipe round-trip accounts for \FThreeIpcPipeRttMeanMs~ms (\FThreeIpcPipeShareMeanPct\%, P99 = \FThreeIpcPipeRttPNinetyNineMs~ms). Furthermore, the \FThreeIpcBlockedReq{} pre-flight adversarial frames incur zero OS pipe writes, keeping overall E2E P99 at \FThreeIpcEtoEAllPNinetyNineMs~ms and proxy peak heap at \FThreeIpcRamMb~MB across \FThreeIpcAuditRecords{} verified audit records.
@@ -269,7 +377,7 @@ Scientific rigor requires delineating where deterministic protocol enforcement e
     \item \textbf{External Validity of Stratified Benchmarks:} Our $N=\FThreeDatasetTotal$ wire corpus and real multi-process Windows \texttt{stdio} benchmark are deterministically generated to achieve balanced statistical power across V1--V6 and realistic Brazilian legal/fiscal edge cases; live production traffic may exhibit different tool mixes, payload sizes, and OS scheduler dynamics (e.g., Linux \texttt{epoll} pipes typically exhibit even lower IPC RTT than Windows Proactor pipes).
 \end{enumerate}
 
-\paragraph{Open-Core Reproducibility.} The entire codebase, canonical contract, test suite (33 unit and live-IPC tests), stress benchmarks, regulatory dossier compiler, deterministic LaTeX macro/\texttt{main.bbl}/PT-BR report generator, and 1:1 numerical reconciliation verifier are authored by Henrique Oliveira (ORCID \href{https://orcid.org/0009-0004-2730-292X}{0009-0004-2730-292X}) and released under the MIT license at \url{https://github.com/henrique-polybee/F3-Firewall}, permanently archived on Zenodo under Version DOI \url{https://doi.org/10.5281/zenodo.24844956} (Concept DOI \url{https://doi.org/10.5281/zenodo.24844955}). Any researcher can reproduce every artifact, verify zero external dependencies / zero \texttt{re} usage / 100\% strict typing via static AST audit, and regenerate the self-contained arXiv source tarball (including pre-compiled \texttt{main.bbl}) in a single deterministic command:
+\paragraph{Open-Core Reproducibility.} The entire codebase, canonical contract, test suite (33 unit and live-IPC tests), stress benchmarks, regulatory dossier compiler, deterministic LaTeX macro/\texttt{main.bbl}/PT-BR report generator, and 1:1 numerical reconciliation verifier are authored by Henrique Oliveira (ORCID \href{https://orcid.org/0009-0004-2730-292X}{0009-0004-2730-292X}) and released under the MIT license at \url{https://github.com/henrique-polybee/F3-Firewall}, permanently archived on Zenodo under Version DOI \url{https://doi.org/10.5281/zenodo.24844956} (Concept DOI \url{https://doi.org/10.5281/zenodo.24844955}). Any researcher can reproduce every artifact, verify zero external dependencies / zero \texttt{re} usage / 100\% strict typing via static AST audit, and regenerate the self-contained arXiv source tarball in a single deterministic command:
 \begin{lstlisting}
 python -W error scripts/reproduce_all.py
 \end{lstlisting}
@@ -281,7 +389,12 @@ python -W error scripts/reproduce_all.py
 
 Securing agentic MCP and A2A ecosystems does not require paying the latency, GPU cost, and recursive vulnerability tax of probabilistic LLM-as-a-Judge guardrails. By moving capability enforcement, monotonic provenance tracking, exact-\texttt{Decimal} grant budgeting, single-use HITL verification, live \texttt{stdio} schema handshakes, linear $O(n)$ ReDoS-free inspection, native unprivileged Control-Plane Self-QoS, and optional H2 domain oracles into a fail-closed deterministic middleware, F3-Firewall v\FThreeContractVersion{} achieves \FThreeProtoProtoTprPct\% protocol-scope TPR (V1--V5), \FThreeOracleTprPct\% global TPR with domain oracle coupling (V1--V6), and \FThreeOracleFprPct\% FPR on challenging Brazilian legal and fiscal workloads---while holding wire P99 latency to \FThreeProtoLatPNinetyNine~ms (\FThreeCpuEightSelfQosPNinetyNineMs~ms P99 and \FThreeCpuEightSelfQosMaxMs~ms Max under 100\% 8-thread SMT saturation by unmodified \texttt{NORMAL} workloads via Self-QoS, cutting worst-case NT preemption tail by \FThreeCpuMaxSpeedupSelfQosVsUnprot$\times$ from \FThreeCpuEightUnprotMaxMs~ms unprotected) and internal multi-process \texttt{stdio} overhead to \FThreeIpcFwAllPNinetyNineMs~ms on commodity CPUs. Coupled with $O(1)$ SHA-256 tamper-evident audit trails and provable zero-PII data minimization, F3-Firewall provides a practical, open-core foundation for executable AI governance under LGPD, ANPD Res.~30/2025, CNJ Res.~615/2025, and the EU AI Act.
 
-\bibliographystyle{plain}
-\bibliography{references}
+% =============================================================================
+\section*{Declaration of AI-Assisted Research and Engineering Tooling}
+% =============================================================================
+
+In accordance with Polybee AI Research Laboratory open-science standards and arXiv moderation policies, the author discloses that Antigravity App v2 and Google Gemini were used under the author's direct supervision as AI-assisted engineering and research tooling for software refactoring, automated unit and adversarial test synthesis, deterministic reproducibility scripting, and \LaTeX{} manuscript preparation. All architectural designs, security contracts, threat models, formal invariants, empirical benchmarks, statutory mappings, and scientific claims were directed, independently verified, and approved by the human author (Henrique Oliveira), who assumes full scholarly responsibility for the integrity and accuracy of this work.
+
+\input{main.bbl}
 
 \end{document}

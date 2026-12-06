@@ -13,7 +13,7 @@ Primary Category:
 cs.CR (Cross-list: cs.AI, cs.SE)
 
 Comments:
-14 pages, 4 tables. Open-core Python 3.14 stdlib-only reference implementation, 33 unit/IPC tests, and 1:1 reproducible evaluation pipeline at https://github.com/henrique-polybee/F3-Firewall (run `python -W error scripts/reproduce_all.py`). Zenodo Version DOI: 10.5281/zenodo.24844956 (Concept DOI: 10.5281/zenodo.24844955).
+14 pages, 3 vector figures, 5 tables. Open-core Python 3.14 stdlib-only reference implementation, 33 unit/IPC tests, and 1:1 reproducible evaluation pipeline at https://github.com/henrique-polybee/F3-Firewall (run `python -W error scripts/reproduce_all.py`). Zenodo Version DOI: 10.5281/zenodo.24844956 (Concept DOI: 10.5281/zenodo.24844955).
 
 Report-no:
 Polybee-TR-2027-H5-01

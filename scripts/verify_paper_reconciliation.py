@@ -62,10 +62,14 @@ _EXEMPT_UNDERSCORE_CMDS: frozenset[str] = frozenset(
         "bibitem",
         "input",
         "include",
+        "includegraphics",
         "bibliography",
         "bibliographystyle",
         "usepackage",
         "documentclass",
+        "definecolor",
+        "DeclareCaptionLabelSeparator",
+        "captionsetup",
     }
 )
 _ALIGNMENT_ENVS: frozenset[str] = frozenset({"tabular", "tabular*", "align", "align*", "aligned", "cases"})
@@ -516,9 +520,14 @@ def verify_and_package_paper() -> VerificationSummary:
 
     # Verify mandatory arXiv AutoTeX pdflatex directive on line 1 of paper/main.tex
     main_lines = main_raw.splitlines()
-    if not main_lines or main_lines[0].strip() != "\\pdfoutput=1":
+    valid_pdfoutput_directives = (
+        "\\pdfoutput=1",
+        "\\ifdefined\\pdfoutput\\pdfoutput=1\\fi",
+        "\\ifdefined\\XeTeXversion\\else\\pdfoutput=1\\fi",
+    )
+    if not main_lines or main_lines[0].strip() not in valid_pdfoutput_directives:
         errors.append(
-            "paper/main.tex:1: Diretiva obrigatoria '\\pdfoutput=1' ausente na linha 1 (AutoTeX/pdflatex arXiv)."
+            "paper/main.tex:1: Diretiva obrigatoria '\\pdfoutput=1' (ou '\\ifdefined\\pdfoutput\\pdfoutput=1\\fi') ausente na linha 1."
         )
 
     # (a) & (d) Strip comments, check inline %, check braces/environments, check unescaped specials
@@ -595,6 +604,27 @@ def verify_and_package_paper() -> VerificationSummary:
         if rk not in defined_labels:
             errors.append(f"Referencia '\\ref{{{rk}}}' nao possui '\\label{{{rk}}}' correspondente.")
 
+    # Verify all \includegraphics{...} vector figures exist in paper/ and are valid PDFs
+    graphic_args = _extract_command_args(combined_doc, "includegraphics")
+    figure_paths: list[Path] = []
+    seen_figs: set[str] = set()
+    for raw_fig in graphic_args:
+        fig_name = raw_fig.strip()
+        if not fig_name:
+            continue
+        if not fig_name.lower().endswith((".pdf", ".png", ".jpg", ".jpeg")):
+            fig_name = fig_name + ".pdf"
+        fig_path = _PAPER_DIR / fig_name
+        if not fig_path.is_file():
+            errors.append(f"Figura referenciada em \\includegraphics ausente: paper/{fig_name}")
+            continue
+        if fig_path.suffix.lower() == ".pdf" and not fig_path.read_bytes().startswith(b"%PDF-"):
+            errors.append(f"Figura PDF invalida (cabecalho '%PDF-' ausente): paper/{fig_name}")
+            continue
+        if fig_name not in seen_figs:
+            seen_figs.add(fig_name)
+            figure_paths.append(fig_path)
+
     # (e) Exact 1:1 numerical reconciliation of generated_metrics.tex and relatorio_tecnico_ptbr.md
     eval_data: dict[str, Any] = json.loads(_EVAL_JSON_PATH.read_text(encoding="utf-8"))
     contract_data: dict[str, Any] = json.loads(_CONTRACT_JSON_PATH.read_text(encoding="utf-8"))
@@ -655,7 +685,7 @@ def verify_and_package_paper() -> VerificationSummary:
     except (KeyError, ValueError) as exc:
         errors.append(f"Validacao de artifacts/arxiv_submit_fields.txt falhou: {exc}")
 
-    # (f) Package deterministic arXiv submission tarball (4 compilable files at root, excluding references.bib)
+    # (f) Package deterministic arXiv submission tarball (compilable TeX/BBL + vector PDF figures at root)
     tarball_bytes = 0
     tarball_members: tuple[str, ...] = ()
     if not errors:
@@ -665,6 +695,7 @@ def verify_and_package_paper() -> VerificationSummary:
                 _BBL_PATH,
                 _METRICS_TEX_PATH,
                 _TABLES_TEX_PATH,
+                *figure_paths,
             ),
             output_tarball=_ARXIV_TARBALL_PATH,
         )

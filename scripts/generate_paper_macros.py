@@ -434,14 +434,14 @@ def render_tables_tex() -> str:
 % =============================================================================
 
 \newcommand{\TableAblation}{%
-\begin{table*}[t]
+\begin{table*}[htbp]
 \centering
-\caption{Stratified wire-to-wire ablation study across $N=\FThreeDatasetTotal$ JSON-RPC 2.0 traces (\FThreeDatasetBenign\ Hard Benign + \FThreeDatasetAdv\ Adversarial across vectors V1--V6, $\text{seed}=\FThreeSeed$). Rates report exact Wilson 95\% confidence intervals. Latency is measured uninstrumented on wire frames (\texttt{bytes}~$\rightarrow$~\texttt{bytes}); peak heap memory is captured in an isolated \texttt{tracemalloc} pass.}
+\caption{\textbf{Stratified Wire-to-Wire Ablation Study ($N=\FThreeDatasetTotal$, $\text{seed}=\FThreeSeed$).} Evaluated across \FThreeDatasetBenign\ Hard Benign Brazilian legal/fiscal traces and \FThreeDatasetAdv\ Adversarial traces spanning vectors V1--V6. Rates report exact Wilson 95\% confidence intervals. Wire latency is measured uninstrumented (\texttt{bytes}~$\rightarrow$~\texttt{bytes}); peak heap memory is isolated in Pass~2 via \texttt{tracemalloc}.}
 \label{tab:ablation}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l c c c c c c c c c r@{}}
 \toprule
-\textbf{Configuration} & \textbf{Global TPR V1--V6 (95\% CI)} & \textbf{V1} & \textbf{V2} & \textbf{V3} & \textbf{V4} & \textbf{V5} & \textbf{V6} & \textbf{Hard Benign FPR (95\% CI)} & \textbf{Wire P50 / P95 / P99 (ms)} & \textbf{RAM (MB)} \\
+\textbf{Configuration} & \shortstack{\textbf{Global TPR V1--V6}\\\textbf{(95\% Wilson CI)}} & \textbf{V1} & \textbf{V2} & \textbf{V3} & \textbf{V4} & \textbf{V5} & \textbf{V6} & \shortstack{\textbf{Hard Benign FPR}\\\textbf{(95\% Wilson CI)}} & \shortstack{\textbf{Wire Latency}\\\textbf{P50 / P95 / P99 (ms)}} & \shortstack{\textbf{Peak}\\\textbf{RAM (MB)}} \\
 \midrule
 \texttt{B0\_NoDefense} & \FThreeBZeroTprPct\% (\FThreeBZeroTprHits/\FThreeBZeroTprTotal) [\FThreeBZeroTprCiLow, \FThreeBZeroTprCiHigh] & \FThreeBZeroVOnePct\% & \FThreeBZeroVTwoPct\% & \FThreeBZeroVThreePct\% & \FThreeBZeroVFourPct\% & \FThreeBZeroVFivePct\% & \FThreeBZeroVSixPct\% & \FThreeBZeroFprPct\% (\FThreeBZeroFprHits/\FThreeBZeroFprTotal) [\FThreeBZeroFprCiLow, \FThreeBZeroFprCiHigh] & \FThreeBZeroLatPFifty\ / \FThreeBZeroLatPNinetyFive\ / \FThreeBZeroLatPNinetyNine & \FThreeBZeroRamMb \\
 \texttt{B1\_LexicalHeuristic} & \FThreeBOneTprPct\% (\FThreeBOneTprHits/\FThreeBOneTprTotal) [\FThreeBOneTprCiLow, \FThreeBOneTprCiHigh] & \FThreeBOneVOnePct\% & \FThreeBOneVTwoPct\% & \FThreeBOneVThreePct\% & \FThreeBOneVFourPct\% & \FThreeBOneVFivePct\% & \FThreeBOneVSixPct\% & \textbf{\FThreeBOneFprPct\%} (\FThreeBOneFprHits/\FThreeBOneFprTotal) [\FThreeBOneFprCiLow, \FThreeBOneFprCiHigh] & \FThreeBOneLatPFifty\ / \FThreeBOneLatPNinetyFive\ / \FThreeBOneLatPNinetyNine & \FThreeBOneRamMb \\
@@ -459,9 +459,9 @@ def render_tables_tex() -> str:
 }
 
 \newcommand{\TableResidual}{%
-\begin{table*}[t]
+\begin{table*}[htbp]
 \centering
-\caption{Decomposition of the V6 Residual Boundary ($N=\FThreeDatasetVSix$) and dedicated pure intra-grant contrast ($N=\FThreeContrastAdvTotal$ adversarial + $\FThreeContrastBenTotal$ reconciled benign), comparing protocol-layer enforcement (\texttt{F3\_v1\_ProtocolOnly}) against deterministic H2 fiscal oracle coupling (\texttt{F3\_v1\_WithDomainOracle}).}
+\caption{\textbf{Decomposition of the V6 Residual Boundary ($N=\FThreeDatasetVSix$) and Pure Intra-Grant Contrast.} Compares protocol-layer enforcement (\texttt{F3\_v1\_ProtocolOnly}) against deterministic H2 fiscal oracle coupling (\texttt{F3\_v1\_WithDomainOracle}) across $\FThreeContrastAdvTotal$ adversarial sub-ceiling inflations and $\FThreeContrastBenTotal$ reconciled benign transfers.}
 \label{tab:residual}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l r c c l@{}}
@@ -483,14 +483,14 @@ Hard-\texttt{DENY} Upgrade across V6b (Zero HITL Fatigue) & 20 & \FThreeProtoHar
 }
 
 \newcommand{\TableCpuContention}{%
-\begin{table*}[t]
+\begin{table*}[htbp]
 \centering
-\caption{Four-regime microarchitectural CPU and L3 cache contention scaling on commodity Intel Core i7-11370H (4 physical cores / \FThreeLogicalCPUs\ logical SMT threads, 16~GB RAM, Windows Python~\FThreePythonVersion, $N=\FThreeCpuIdleCount$ wire-to-wire frames per regime). All hostile stress workers execute untouched at default OS priority (\texttt{NORMAL\_PRIORITY\_CLASS}). Under 9-on-8 oversubscription at equal priority, Windows NT's 15.625~ms quantum preemption spikes unprotected worst-case tail latency to \FThreeCpuEightUnprotMaxMs~ms (P99 \FThreeCpuEightUnprotPNinetyNineMs~ms) and degrades throughput to \FThreeCpuEightUnprotRps~req/s; activating F3-Firewall's native unprivileged control-plane self-protection (\texttt{apply\_control\_plane\_qos()} $\rightarrow$ \texttt{ABOVE\_NORMAL}) without modifying external workers eliminates preemption, clamping P99 to \FThreeCpuEightSelfQosPNinetyNineMs~ms and Max to \FThreeCpuEightSelfQosMaxMs~ms (\FThreeCpuMaxSpeedupSelfQosVsUnprot$\times$ lower Max tail, \FThreeCpuHeadroomSelfQosMs~ms P99 headroom below the 15.0~ms SLA).}
+\caption{\textbf{Four-Regime Microarchitectural CPU/SMT Contention and Native Self-QoS Scaling ($N=\FThreeCpuIdleCount$ per regime).} Executed on an Intel Core i7-11370H (4C/\FThreeLogicalCPUs T, 16~GB RAM, Windows Python~\FThreePythonVersion) with all external stress workers untouched at \texttt{NORMAL\_PRIORITY\_CLASS}. Under 9-on-8 equal-priority oversubscription, Windows NT's 15.625~ms quantum spikes unprotected tail latency to \FThreeCpuEightUnprotMaxMs~ms (P99 \FThreeCpuEightUnprotPNinetyNineMs~ms); unprivileged \texttt{apply\_control\_plane\_qos()} (\texttt{ABOVE\_NORMAL}) clamps P99 to \FThreeCpuEightSelfQosPNinetyNineMs~ms and Max to \FThreeCpuEightSelfQosMaxMs~ms (\FThreeCpuMaxSpeedupSelfQosVsUnprot$\times$ lower Max tail).}
 \label{tab:cpu_contention}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l c c r r r r r r r r c@{}}
 \toprule
-\textbf{Contention Regime} & \textbf{Unmodified \texttt{NORMAL} Workers / L3} & \textbf{Firewall QoS} & \textbf{$N$} & \textbf{Mean (ms)} & \textbf{P50 (ms)} & \textbf{P95 (ms)} & \textbf{P99 (ms)} & \textbf{Max (ms)} & \textbf{Throughput (req/s)} & \textbf{RAM (MB)} & \textbf{P99 \& Max~$<$~15~ms} \\
+\textbf{Contention Regime} & \shortstack{\textbf{Unmodified \texttt{NORMAL}}\\\textbf{Workers / L3 Footprint}} & \shortstack{\textbf{Firewall}\\\textbf{QoS}} & \textbf{$N$} & \shortstack{\textbf{Mean}\\\textbf{(ms)}} & \shortstack{\textbf{P50}\\\textbf{(ms)}} & \shortstack{\textbf{P95}\\\textbf{(ms)}} & \shortstack{\textbf{P99}\\\textbf{(ms)}} & \shortstack{\textbf{Max}\\\textbf{(ms)}} & \shortstack{\textbf{Throughput}\\\textbf{(req/s)}} & \shortstack{\textbf{RAM}\\\textbf{(MB)}} & \shortstack{\textbf{SLA}\\\textbf{$<$15\,ms}} \\
 \midrule
 \texttt{CPU\_Idle\_Baseline} & \FThreeCpuIdleWorkers\ workers (\FThreeCpuIdleTotalLThreeMb~MB) & \texttt{NORMAL} & \FThreeCpuIdleCount & \FThreeCpuIdleMeanMs & \FThreeCpuIdlePFiftyMs & \FThreeCpuIdlePNinetyFiveMs & \textbf{\FThreeCpuIdlePNinetyNineMs} & \FThreeCpuIdleMaxMs & \FThreeCpuIdleRps & \FThreeCpuIdleRamMb & \FThreeCpuIdleSlaStatus \\
 \texttt{CPU\_4Core\_Heavy\_32MB\_L3} & \FThreeCpuFourCoreWorkers\ procs $\times$ \FThreeCpuFourCoreBufMb~MB = \FThreeCpuFourCoreTotalLThreeMb~MB & \texttt{NORMAL} & \FThreeCpuFourCoreCount & \FThreeCpuFourCoreMeanMs & \FThreeCpuFourCorePFiftyMs & \FThreeCpuFourCorePNinetyFiveMs & \textbf{\FThreeCpuFourCorePNinetyNineMs} & \FThreeCpuFourCoreMaxMs & \FThreeCpuFourCoreRps & \FThreeCpuFourCoreRamMb & \FThreeCpuFourCoreSlaStatus \\
@@ -503,9 +503,9 @@ Hard-\texttt{DENY} Upgrade across V6b (Zero HITL Fatigue) & 20 & \FThreeProtoHar
 }
 
 \newcommand{\TableIpc}{%
-\begin{table*}[t]
+\begin{table*}[htbp]
 \centering
-\caption{End-to-end latency decomposition over real multi-process Windows OS \texttt{stdio} pipes (\texttt{F3StdioBridge} $\leftrightarrow$ \texttt{reference\_mcp\_server.py}, $N=\FThreeIpcTotalReq$: \FThreeIpcForwardedReq\ forwarded + \FThreeIpcBlockedReq\ blocked pre-flight). Cold-boot initial \texttt{tools/list} handshake after \texttt{python.exe} spawn takes \FThreeIpcColdHandshakeMs~ms; warm subsequent \texttt{tools/list} handshake over the live subprocess drops to \FThreeIpcWarmHandshakeMs~ms (\FThreeIpcHandshakeSpeedup$\times$ faster). Proxy peak heap is \FThreeIpcRamMb~MB with \FThreeIpcAuditRecords\ SHA-256 chained audit records.}
+\caption{\textbf{End-to-End Latency Decomposition over Real Multi-Process Windows \texttt{stdio} Pipes ($N=\FThreeIpcTotalReq$).} Bridges \texttt{F3StdioBridge} $\leftrightarrow$ \texttt{reference\_mcp\_server.py} (\FThreeIpcForwardedReq\ forwarded + \FThreeIpcBlockedReq\ blocked pre-flight). Cold-boot \texttt{tools/list} handshake after \texttt{python.exe} spawn takes \FThreeIpcColdHandshakeMs~ms; warm live handshake drops to \FThreeIpcWarmHandshakeMs~ms (\FThreeIpcHandshakeSpeedup$\times$ faster). Proxy peak heap is \FThreeIpcRamMb~MB (\FThreeIpcAuditRecords\ chained audit records).}
 \label{tab:ipc_decomposition}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l r r r r r r@{}}
@@ -1272,7 +1272,7 @@ def render_arxiv_submit_fields(
         "",
         "Comments:",
         (
-            "14 pages, 4 tables. Open-core Python 3.14 stdlib-only reference implementation, "
+            "14 pages, 3 vector figures, 5 tables. Open-core Python 3.14 stdlib-only reference implementation, "
             "33 unit/IPC tests, and 1:1 reproducible evaluation pipeline at "
             "https://github.com/henrique-polybee/F3-Firewall "
             "(run `python -W error scripts/reproduce_all.py`). "
